@@ -1,0 +1,14 @@
+{
+ "versao": 1,
+ "atualizado": "2026-12-16T23:47:40Z",
+ "sessoes": {
+  "S01": {
+   "feitas": 4,
+   "acertos": 3,
+   "status": "parcial",
+   "data": "16/12/2026",
+   "dia": "2026-12-16",
+   "t": 1797464839884
+  }
+ }
+}

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Revisão de Contabilidade</title>
 <meta name="robots" content="noindex, nofollow">
+<title>Revisão de Contabilidade</title>
 <style>
 :root{
   color-scheme: light;
@@ -14,60 +14,174 @@
   --bom:#0ca30c; --aviso:#fab219; --critico:#d03b3b;
   --tinta-bom:#0a7a0a; --tinta-aviso:#8a6000; --tinta-critico:#b02a2a;
   --fundo-bom:#e3f4e3; --fundo-aviso:#fdf0d2; --fundo-critico:#fae3e3; --fundo-pend:#eef0f3;
-  --m12:#f1effa; --m1:#eaf5f4; --m2:#f9edf1; --fer:#fff1bf; --fer-tinta:#7a5a00; --m12-t:#5b4a9e; --m1-t:#1f6b66; --m2-t:#9c3b5c;
-  --b-demo:#b86e00; --b-fund:#1f5f73; --b-ativo:#2f7d4f; --b-pass:#6a4c93; --b-cpc:#3d5a9e; --b-grupo:#a23b5a; --b-mix:#6b6f76;
+  --m12:#f1effa; --m1:#eaf5f4; --m2:#f9edf1; --m3:#eaf1fb; --m4:#eef5e6; --m5:#f6eee6;
+  --m12-t:#5b4a9e; --m1-t:#1f6b66; --m2-t:#9c3b5c; --m3-t:#2f5f9e; --m4-t:#4f7a1f; --m5-t:#8a5a2b;
+  --fer:#fff1bf; --fer-tinta:#7a5a00;
+  --b-demo:#b86e00; --b-fund:#1f5f73; --b-ativo:#2f7d4f; --b-pass:#6a4c93; --b-cpc:#3d5a9e; --b-grupo:#a23b5a; --b-mix:#6b6f76; --b-extra:#0f7b8a;
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+@media (prefers-color-scheme: dark){ :root{
   color-scheme: dark;
   --plano:#0d0d0d; --superficie:#171716; --tinta:#f0efec; --tinta2:#c3c2b7;
   --mudo:#898781; --linha:#2c2c2a; --borda:rgba(255,255,255,.10); --fora:#111110;
   --serie:#3987e5; --trilho:#2c2c2a;
   --tinta-bom:#2bc22b; --tinta-aviso:#fab219; --tinta-critico:#e66767;
   --fundo-bom:#142a14; --fundo-aviso:#2e2610; --fundo-critico:#311818; --fundo-pend:#222326;
-  --m12:#1c1a26; --m1:#152221; --m2:#261920; --fer:#3a3110; --fer-tinta:#f2cf5b; --m12-t:#a99be6; --m1-t:#6cc5bd; --m2-t:#e08aa8;
-  --b-demo:#e0952a; --b-fund:#4fa3bd; --b-ativo:#4fb377; --b-pass:#a084cc; --b-cpc:#7d9ae0; --b-grupo:#d9708f; --b-mix:#9a9ea6;
+  --m12:#1c1a26; --m1:#152221; --m2:#261920; --m3:#161d28; --m4:#1a2214; --m5:#241c15;
+  --m12-t:#a99be6; --m1-t:#6cc5bd; --m2-t:#e08aa8; --m3-t:#86aee6; --m4-t:#a3cf73; --m5-t:#d9a877;
+  --fer:#3a3110; --fer-tinta:#f2cf5b;
+  --b-demo:#e0952a; --b-fund:#4fa3bd; --b-ativo:#4fb377; --b-pass:#a084cc; --b-cpc:#7d9ae0; --b-grupo:#d9708f; --b-mix:#9a9ea6; --b-extra:#3fb7c6;
 }}
-:root[data-theme="dark"]{
-  color-scheme: dark;
-  --plano:#0d0d0d; --superficie:#171716; --tinta:#f0efec; --tinta2:#c3c2b7;
-  --mudo:#898781; --linha:#2c2c2a; --borda:rgba(255,255,255,.10); --fora:#111110;
-  --serie:#3987e5; --trilho:#2c2c2a;
-  --tinta-bom:#2bc22b; --tinta-aviso:#fab219; --tinta-critico:#e66767;
-  --fundo-bom:#142a14; --fundo-aviso:#2e2610; --fundo-critico:#311818; --fundo-pend:#222326;
-  --m12:#1c1a26; --m1:#152221; --m2:#261920; --fer:#3a3110; --fer-tinta:#f2cf5b; --m12-t:#a99be6; --m1-t:#6cc5bd; --m2-t:#e08aa8;
-  --b-demo:#e0952a; --b-fund:#4fa3bd; --b-ativo:#4fb377; --b-pass:#a084cc; --b-cpc:#7d9ae0; --b-grupo:#d9708f; --b-mix:#9a9ea6;
-}
 *{box-sizing:border-box; min-width:0}
 body{margin:0; background:var(--plano); color:var(--tinta); overflow-x:clip;
   font:14px/1.45 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased}
 .wrap{max-width:1400px; margin:0 auto; padding:20px 18px 40px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<div class="wrap">
 
-<style>
 header{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
 .marca{font-size:13px; font-weight:650; margin:0} .marca span{color:var(--mudo); font-weight:400}
 .acoes{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
 .btn{background:var(--superficie); color:var(--tinta2); cursor:pointer; border:1px solid var(--borda); border-radius:8px; padding:8px 12px; font-size:13px; font-family:inherit; min-height:38px}
 .btn:hover{color:var(--tinta); border-color:var(--tinta2)}
+.btn.forte{background:var(--serie); border-color:var(--serie); color:#fff}
 .btn:focus-visible,.ev:focus-visible,.bs:focus-visible{outline:2px solid var(--serie); outline-offset:1px}
 .sync{font-size:12px; color:var(--mudo); display:flex; align-items:center; gap:6px}
 .sync i{width:8px; height:8px; border-radius:50%; background:var(--mudo); display:inline-block}
 .sync.ok i{background:var(--bom)} .sync.salvando i{background:var(--aviso)} .sync.erro i{background:var(--critico)}
 .aviso-local{display:none; font-size:12.5px; color:var(--tinta-aviso); border:1px solid var(--aviso); border-radius:8px; padding:8px 12px; margin-bottom:12px} .aviso-local.on{display:block}
 #caixa{display:none; margin-bottom:12px} #caixa.on{display:block}
-#caixa textarea{width:100%; height:110px; background:var(--superficie); color:var(--tinta); border:1px solid var(--borda); border-radius:8px; padding:10px; font:12px ui-monospace,Consolas,monospace}
+#caixa textarea{width:100%; height:100px; background:var(--superficie); color:var(--tinta); border:1px solid var(--borda); border-radius:8px; padding:10px; font:12px ui-monospace,Consolas,monospace}
 #caixa .ghbox{background:var(--superficie); border:1px solid var(--borda); border-radius:10px; padding:10px 12px; margin-bottom:10px; font-size:13px}
 #caixa .ghbox p{margin:4px 0 8px; color:var(--tinta2)} #caixa .ghbox a{color:var(--serie)}
 #tok{flex:1 1 220px; background:var(--plano); color:var(--tinta); border:1px solid var(--borda); border-radius:8px; padding:8px 10px; font:inherit; font-size:16px}
 #caixa .linha{display:flex; gap:8px; margin-top:6px; flex-wrap:wrap; align-items:center; font-size:12px; color:var(--mudo)}
 input[type=file]{display:none}
+
+.resumo{display:flex; gap:16px; align-items:center; flex-wrap:wrap; background:var(--superficie); border:1px solid var(--borda); border-radius:14px; padding:14px 16px; margin-bottom:14px}
+.grande b{display:block; font-size:30px; font-weight:700; line-height:1; font-variant-numeric:tabular-nums}
+.grande span{font-size:12px; color:var(--mudo)}
+.resumo .meio{flex:1 1 380px}
+.barra{height:8px; background:var(--trilho); border-radius:4px; overflow:hidden; display:flex; margin-bottom:9px}
+.barra i{display:block; height:100%}
+.info{display:flex; gap:6px; flex-wrap:wrap}
+.pill{font-size:12px; color:var(--tinta2); background:var(--plano); border:1px solid var(--borda); border-radius:999px; padding:3px 10px; font-variant-numeric:tabular-nums}
+.pill b{color:var(--tinta); font-weight:650}
+.pill.bom b{color:var(--tinta-bom)} .pill.aviso b{color:var(--tinta-aviso)} .pill.critico b{color:var(--tinta-critico)}
+
+.cab{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:0 0 8px}
+.cab h1{font-size:22px; margin:0; letter-spacing:-.01em}
+.ferr{display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-size:12.5px; color:var(--tinta2)}
+.ferr label{display:flex; align-items:center; gap:6px}
+.ferr input{background:var(--superficie); color:var(--tinta); border:1px solid var(--borda); border-radius:8px; padding:6px 8px; font:inherit; font-size:16px}
+.legenda{display:flex; gap:12px; flex-wrap:wrap; font-size:11.5px; color:var(--mudo); margin:0 0 8px}
+.legenda i{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:-1px}
+.legenda .mes{font-weight:650}
+
+.cal{background:var(--superficie); border:1px solid var(--borda); border-radius:14px; overflow:hidden; user-select:none; -webkit-user-select:none}
+.linha-cal{display:grid; grid-template-columns:112px repeat(7, minmax(0,1fr)); border-top:1px solid var(--linha)}
+.linha-cal.dias{border-top:0}
+.dias div{font-size:11px; font-weight:650; color:var(--mudo); text-transform:uppercase; letter-spacing:.05em; padding:8px 8px 6px; text-align:center}
+.sem{padding:8px 10px; border-right:1px solid var(--linha); display:flex; flex-direction:column; gap:4px; background:var(--plano)}
+.sem b{font-size:12.5px} .sem small{font-size:11px; color:var(--mudo); font-variant-numeric:tabular-nums}
+.sem .sb{height:4px; background:var(--trilho); border-radius:2px; overflow:hidden; display:flex} .sem .sb i{display:block; height:100%}
+.sem.atual b{color:var(--serie)}
+.dia{min-height:118px; padding:5px 5px 7px; border-right:1px solid var(--linha); display:flex; flex-direction:column; gap:4px; position:relative}
+.dia:last-child{border-right:0}
+.dia.m12{background:var(--m12)} .dia.m1{background:var(--m1)} .dia.m2{background:var(--m2)} .dia.m3{background:var(--m3)} .dia.m4{background:var(--m4)} .dia.m5{background:var(--m5)}
+.dia.feriado{background:var(--fer)}
+.dia.fora{background:var(--fora)} .dia.fora .num{color:var(--mudo); opacity:.6}
+.dia.passado .num{color:var(--mudo)}
+.dia.alvo{box-shadow:inset 0 0 0 2px var(--serie)}
+.fer{font-size:10.5px; font-weight:650; color:var(--fer-tinta); text-align:center; line-height:1.2; margin:-2px 0 2px}
+.num{font-size:12px; font-weight:600; align-self:center; min-width:26px; height:26px; padding:0 4px; display:flex; align-items:center; justify-content:center; border-radius:13px; font-variant-numeric:tabular-nums}
+.num em{font-style:normal; font-size:10.5px; font-weight:700; margin-left:3px; text-transform:uppercase}
+.m12 .num em{color:var(--m12-t)} .m1 .num em{color:var(--m1-t)} .m2 .num em{color:var(--m2-t)} .m3 .num em{color:var(--m3-t)} .m4 .num em{color:var(--m4-t)} .m5 .num em{color:var(--m5-t)}
+.dia.hoje .num{background:var(--serie); color:#fff} .dia.hoje .num em{color:#fff}
+.mais{all:unset; position:absolute; top:4px; right:4px; cursor:pointer; width:24px; height:24px; border-radius:50%; display:none; align-items:center; justify-content:center; color:var(--tinta2); font-size:17px}
+.mais:hover{background:var(--superficie)}
+.dia:hover .mais{display:flex}
+.ev{all:unset; box-sizing:border-box; cursor:grab; display:block; width:100%; border-radius:6px; padding:4px 14px 5px 6px; border-left:4px solid var(--c); background:var(--fundo-pend); font-size:12px; line-height:1.25; position:relative; touch-action:manipulation; -webkit-touch-callout:none}
+.ev.completo{background:var(--fundo-bom)} .ev.parcial{background:var(--fundo-aviso)} .ev.nao{background:var(--fundo-critico)}
+.ev.cont{border-left-style:dashed; opacity:.78; padding-top:3px; padding-bottom:3px}
+.ev .t1{display:flex; gap:4px; align-items:baseline}
+.ev .id{flex:none; font-weight:700; color:var(--c); font-size:11px; font-variant-numeric:tabular-nums}
+.ev .tit{font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.ev .t2{display:flex; justify-content:space-between; gap:4px; font-size:11px; color:var(--tinta2); margin-top:2px; font-variant-numeric:tabular-nums}
+.ev .st{font-weight:700}
+.ev.completo .st{color:var(--tinta-bom)} .ev.parcial .st{color:var(--tinta-aviso)} .ev.nao .st{color:var(--tinta-critico)}
+.alca{position:absolute; top:0; right:0; bottom:0; width:12px; cursor:ew-resize; display:flex; align-items:center; justify-content:center; border-radius:0 6px 6px 0}
+.alca::after{content:""; width:3px; height:14px; border-left:1px solid var(--mudo); border-right:1px solid var(--mudo); opacity:.55}
+.ev:hover .alca::after{opacity:1}
+.ev.arrastando{opacity:.35}
+.fantasma{position:fixed; z-index:50; pointer-events:none; width:150px; transform:translate(-50%,-120%); box-shadow:0 6px 18px rgba(0,0,0,.25); opacity:.95}
+.dica-arr{position:fixed; left:50%; bottom:18px; transform:translateX(-50%); z-index:51; background:var(--tinta); color:var(--plano); font-size:13px; padding:8px 14px; border-radius:999px; display:none}
+.dica-arr.on{display:block}
+.pe{display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-top:10px; font-size:12px; color:var(--mudo)}
+@media (max-width:760px){
+  .wrap{padding:14px 8px 30px}
+  .linha-cal{grid-template-columns:26px repeat(7, minmax(0,1fr))}
+  .sem{padding:6px 2px; align-items:center} .sem small,.sem .sb{display:none}
+  .sem b{writing-mode:vertical-rl; transform:rotate(180deg); font-size:11px}
+  .dias div{padding:6px 0; font-size:10px; letter-spacing:0}
+  .dia{min-height:86px; padding:3px 2px 5px; gap:3px}
+  .num{min-width:22px; height:22px; font-size:11px; padding:0} .num em{display:none}
+  .fer{font-size:9px}
+  .mais{display:none!important}
+  .ev{padding:3px 3px 4px; border-left-width:3px; font-size:10.5px}
+  .alca{display:none}
+  .ev .t1{flex-direction:column; gap:0} .ev .tit{white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; font-weight:500; font-size:10px}
+  .ev .t2 .st{display:none} .ev .t2{font-size:10px}
+  .ev.cont .t2{display:none}
+  .cab h1{font-size:18px}
+}
+
+.fundo{position:fixed; inset:0; background:rgba(0,0,0,.35); opacity:0; pointer-events:none; transition:opacity .15s; z-index:20}
+.fundo.on{opacity:1; pointer-events:auto}
+.painel{position:fixed; top:0; right:0; bottom:0; width:min(400px,100%); background:var(--superficie); border-left:1px solid var(--borda); z-index:21; transform:translateX(105%); transition:transform .18s; display:flex; flex-direction:column}
+.painel.on{transform:none}
+.p-top{display:flex; align-items:center; gap:8px; padding:14px 16px 0; border-left:6px solid var(--c)}
+.p-top .id{font-weight:700; color:var(--c)}
+.p-top .aula{font-size:11px; font-weight:650; color:var(--c); border:1px solid var(--c); border-radius:4px; padding:0 5px}
+.fechar{all:unset; margin-left:auto; cursor:pointer; width:40px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:50%; font-size:22px; color:var(--tinta2)}
+.fechar:hover{background:var(--plano)}
+.p-corpo{padding:6px 16px 20px; overflow-y:auto; border-left:6px solid var(--c); flex:1}
+.p-corpo h2{font-size:20px; margin:4px 0 6px; line-height:1.2}
+.p-foco{color:var(--tinta2); margin:0 0 10px}
+.p-linha{display:flex; gap:8px; flex-wrap:wrap; font-size:13px; color:var(--tinta2); margin-bottom:14px}
+.p-linha span{background:var(--plano); border:1px solid var(--borda); border-radius:999px; padding:3px 10px}
+.p-linha b{color:var(--tinta)}
+.campos{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; align-items:end; margin-bottom:10px}
+.campos label,.form label{display:flex; flex-direction:column; gap:3px; font-size:12px; color:var(--mudo)}
+.campos input,.form input,.form select{width:100%; background:var(--plano); color:var(--tinta); border:1px solid var(--borda); border-radius:8px; padding:9px 10px; font:inherit; font-size:16px}
+.campos input:focus,.form input:focus,.form select:focus{outline:2px solid var(--serie); outline-offset:-1px}
+.pct{text-align:center; font-size:12px; color:var(--mudo)}
+.pct b{display:block; font-size:22px; color:var(--tinta); font-variant-numeric:tabular-nums}
+.pct b.baixo{color:var(--tinta-critico)} .pct b.medio{color:var(--tinta-aviso)} .pct b.alto{color:var(--tinta-bom)}
+.mini{height:6px; background:var(--trilho); border-radius:3px; overflow:hidden; margin-bottom:12px} .mini i{display:block; height:100%; background:var(--serie)}
+.botoes{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:16px}
+.bs{cursor:pointer; font:inherit; font-size:14px; min-height:44px; border-radius:8px; border:1px solid var(--borda); background:var(--superficie); color:var(--tinta2)}
+.bs:hover{color:var(--tinta)}
+.bs.on.nao{background:var(--critico); border-color:var(--critico); color:#fff}
+.bs.on.parcial{background:var(--aviso); border-color:var(--aviso); color:#1a1300}
+.bs.on.completo{background:var(--bom); border-color:var(--bom); color:#fff}
+.dois{display:grid; grid-template-columns:2fr 1fr; gap:10px; margin-bottom:8px}
+.p-nota{font-size:12px; color:var(--mudo); min-height:16px}
+.p-sem{font-size:12.5px; color:var(--tinta2); background:var(--plano); border:1px solid var(--borda); border-left:3px solid var(--serie); border-radius:8px; padding:8px 10px; margin-top:10px}
+.excluir{margin-top:14px; color:var(--tinta-critico)}
+.form{display:none; flex-direction:column; gap:10px}
+.form.on{display:flex}
+.form .tres{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px}
+.form .msg{font-size:12px; color:var(--tinta-critico); min-height:16px}
+#modo-sessao.off{display:none}
+@media (max-width:760px){
+  .painel{top:auto; width:100%; max-height:90vh; border-left:0; border-top:1px solid var(--borda); border-radius:16px 16px 0 0; transform:translateY(105%)}
+  .painel.on{transform:none}
+}
 </style>
+</head>
+<body>
+<div class="wrap">
 <header>
-  <p class="marca">Contabilidade <span>· revisão por questões até 10/02/2027</span></p>
+  <p class="marca">Contabilidade <span>· revisão por questões</span></p>
   <div class="acoes">
     <span class="sync" id="sync"><i></i><span id="sync-txt">Conectando…</span></span>
     <button class="btn" id="ir-hoje">Hoje</button>
@@ -91,198 +205,146 @@ input[type=file]{display:none}
   </div>
 </div>
 
-<style>
-.resumo{display:flex; gap:16px; align-items:center; flex-wrap:wrap; background:var(--superficie); border:1px solid var(--borda); border-radius:14px; padding:14px 16px; margin-bottom:14px}
-.grande b{display:block; font-size:30px; font-weight:700; line-height:1; font-variant-numeric:tabular-nums}
-.grande span{font-size:12px; color:var(--mudo)}
-.resumo .meio{flex:1 1 380px}
-.barra{height:8px; background:var(--trilho); border-radius:4px; overflow:hidden; display:flex; margin-bottom:9px}
-.barra i{display:block; height:100%}
-.info{display:flex; gap:6px; flex-wrap:wrap}
-.pill{font-size:12px; color:var(--tinta2); background:var(--plano); border:1px solid var(--borda); border-radius:999px; padding:3px 10px; font-variant-numeric:tabular-nums}
-.pill b{color:var(--tinta); font-weight:650}
-.pill.bom b{color:var(--tinta-bom)} .pill.aviso b{color:var(--tinta-aviso)} .pill.critico b{color:var(--tinta-critico)}
-</style>
 <section class="resumo">
   <div class="grande"><b id="pct-geral">0%</b><span>sessões com meta batida</span></div>
   <div class="meio"><div class="barra" id="barra-geral"></div><div class="info" id="pills"></div></div>
 </section>
 
-<style>
-.cab{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:0 0 8px}
-.cab h1{font-size:22px; margin:0; letter-spacing:-.01em}
-.legenda{display:flex; gap:12px; flex-wrap:wrap; font-size:11.5px; color:var(--mudo)}
-.legenda i{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:-1px}
-.cal{background:var(--superficie); border:1px solid var(--borda); border-radius:14px; overflow:hidden}
-.linha-cal{display:grid; grid-template-columns:112px repeat(7, minmax(0,1fr)); border-top:1px solid var(--linha)}
-.linha-cal.dias{border-top:0}
-.dias div{font-size:11px; font-weight:650; color:var(--mudo); text-transform:uppercase; letter-spacing:.05em; padding:8px 8px 6px; text-align:center}
-.sem{padding:8px 10px; border-right:1px solid var(--linha); display:flex; flex-direction:column; gap:4px; background:var(--plano)}
-.sem b{font-size:12.5px} .sem small{font-size:11px; color:var(--mudo); font-variant-numeric:tabular-nums}
-.sem .sb{height:4px; background:var(--trilho); border-radius:2px; overflow:hidden; display:flex} .sem .sb i{display:block; height:100%}
-.sem.atual b{color:var(--serie)}
-.dia{min-height:118px; padding:5px 5px 7px; border-right:1px solid var(--linha); display:flex; flex-direction:column; gap:4px; position:relative}
-.dia:last-child{border-right:0}
-.dia.m12{background:var(--m12)} .dia.m1{background:var(--m1)} .dia.m2{background:var(--m2)}
-.dia.feriado{background:var(--fer)}
-.fer{font-size:10.5px; font-weight:650; color:var(--fer-tinta); text-align:center; line-height:1.2; margin:-2px 0 2px}
-.dia.fora{background:var(--fora)} .dia.fora .num{color:var(--mudo); opacity:.6}
-.dia.passado .num{color:var(--mudo)}
-.dia.alvo{background:color-mix(in srgb, var(--serie) 12%, transparent)}
-.num{font-size:12px; font-weight:600; align-self:center; width:26px; height:26px; display:flex; align-items:center; justify-content:center; border-radius:50%; font-variant-numeric:tabular-nums}
-.num em{font-style:normal; font-size:10.5px; font-weight:700; margin-left:2px; text-transform:uppercase}
-.m12 .num em{color:var(--m12-t)} .m1 .num em{color:var(--m1-t)} .m2 .num em{color:var(--m2-t)}
-.num:has(em){width:auto; padding:0 8px; border-radius:13px}
-.dia.hoje .num{background:var(--serie); color:#fff}
-.dia.hoje .num em{color:#fff}
-.legenda .mes{font-weight:650}
-.ev{all:unset; box-sizing:border-box; cursor:pointer; display:block; width:100%; border-radius:6px; padding:4px 6px 5px; border-left:4px solid var(--c); background:var(--fundo-pend); font-size:12px; line-height:1.25}
-.ev.completo{background:var(--fundo-bom)} .ev.parcial{background:var(--fundo-aviso)} .ev.nao{background:var(--fundo-critico)}
-.ev .t1{display:flex; gap:4px; align-items:baseline}
-.ev .id{flex:none; font-weight:700; color:var(--c); font-size:11px; font-variant-numeric:tabular-nums}
-.ev .tit{font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-.ev .t2{display:flex; justify-content:space-between; gap:4px; font-size:11px; color:var(--tinta2); margin-top:2px; font-variant-numeric:tabular-nums}
-.ev .st{font-weight:700}
-.ev.completo .st{color:var(--tinta-bom)} .ev.parcial .st{color:var(--tinta-aviso)} .ev.nao .st{color:var(--tinta-critico)}
-.ev.arrastando{opacity:.4}
-.rodape{font-size:12px; color:var(--mudo); margin-top:10px}
-@media (max-width:760px){
-  .wrap{padding:14px 8px 30px}
-  .linha-cal{grid-template-columns:26px repeat(7, minmax(0,1fr))}
-  .sem{padding:6px 2px; align-items:center} .sem small,.sem .sb,.sem .lab{display:none}
-  .sem b{writing-mode:vertical-rl; transform:rotate(180deg); font-size:11px}
-  .dias div{padding:6px 0; font-size:10px; letter-spacing:0}
-  .dia{min-height:86px; padding:3px 2px 5px; gap:3px}
-  .num{width:22px; height:22px; font-size:11px} .num em{display:none} .num:has(em){width:22px; padding:0}
-  .fer{font-size:9px}
-  .ev{padding:3px 3px 4px; border-left-width:3px; font-size:10.5px}
-  .ev .t1{flex-direction:column; gap:0} .ev .tit{white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; font-weight:500; font-size:10px}
-  .ev .t2 .st{display:none} .ev .t2{font-size:10px}
-  .cab h1{font-size:18px}
-}
-</style>
 <div class="cab">
   <h1>Calendário de revisões</h1>
-  <div class="legenda">
-    <span><i style="background:var(--fundo-bom);border:1px solid var(--bom)"></i>Completo</span>
-    <span><i style="background:var(--fundo-aviso);border:1px solid var(--aviso)"></i>Parcial</span>
-    <span><i style="background:var(--fundo-critico);border:1px solid var(--critico)"></i>Não fiz</span>
-    <span><i style="background:var(--fundo-pend);border:1px solid var(--mudo)"></i>Pendente</span>
-    <span>Borda esquerda = bloco da matéria</span>
+  <div class="ferr">
+    <label>Plano até <input type="date" id="fim-plano"></label>
+    <button class="btn" id="mais-semana">+ 1 semana</button>
+    <button class="btn forte" id="nova">+ Nova sessão</button>
   </div>
 </div>
-<div class="legenda" style="margin:0 0 8px">
-  <span class="mes"><i style="background:var(--m12);border:1px solid var(--m12-t)"></i>Dezembro</span>
-  <span class="mes"><i style="background:var(--m1);border:1px solid var(--m1-t)"></i>Janeiro</span>
-  <span class="mes"><i style="background:var(--m2);border:1px solid var(--m2-t)"></i>Fevereiro</span>
+<div class="legenda">
+  <span><i style="background:var(--fundo-bom);border:1px solid var(--bom)"></i>Completo</span>
+  <span><i style="background:var(--fundo-aviso);border:1px solid var(--aviso)"></i>Parcial</span>
+  <span><i style="background:var(--fundo-critico);border:1px solid var(--critico)"></i>Não fiz</span>
+  <span><i style="background:var(--fundo-pend);border:1px solid var(--mudo)"></i>Pendente</span>
   <span class="mes"><i style="background:var(--fer);border:1px solid var(--fer-tinta)"></i>Feriado ou data comemorativa</span>
+  <span id="leg-meses" style="display:contents"></span>
 </div>
 <div class="cal" id="cal"></div>
-<p class="rodape">Os dias são sugestões. Para mudar uma sessão de dia, arraste o evento (no computador) ou abra a sessão e escolha outra data. Com o GitHub conectado, tudo fica igual no celular e no computador.</p>
+<div class="pe">
+  <span>Arraste para mudar o dia (no celular, segure o dedo no evento e arraste). Puxe a borda direita do evento para ele durar mais dias, ou ajuste a duração ao abrir a sessão.</span>
+  <button class="btn" id="mais-semana2">+ 1 semana no plano</button>
+</div>
+<div class="dica-arr" id="dica-arr">Solte no dia desejado</div>
 
-<style>
-.fundo{position:fixed; inset:0; background:rgba(0,0,0,.35); opacity:0; pointer-events:none; transition:opacity .15s; z-index:20}
-.fundo.on{opacity:1; pointer-events:auto}
-.painel{position:fixed; top:0; right:0; bottom:0; width:min(400px,100%); background:var(--superficie); border-left:1px solid var(--borda); z-index:21; transform:translateX(105%); transition:transform .18s; display:flex; flex-direction:column}
-.painel.on{transform:none}
-.p-top{display:flex; align-items:center; gap:8px; padding:14px 16px 0; border-left:6px solid var(--c)}
-.p-top .id{font-weight:700; color:var(--c)}
-.p-top .aula{font-size:11px; font-weight:650; color:var(--c); border:1px solid var(--c); border-radius:4px; padding:0 5px}
-.fechar{all:unset; margin-left:auto; cursor:pointer; width:40px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:50%; font-size:22px; color:var(--tinta2)}
-.fechar:hover{background:var(--plano)}
-.p-corpo{padding:6px 16px 20px; overflow-y:auto; border-left:6px solid var(--c); flex:1}
-.p-corpo h2{font-size:20px; margin:4px 0 6px; line-height:1.2}
-.p-foco{color:var(--tinta2); margin:0 0 10px}
-.p-linha{display:flex; gap:8px; flex-wrap:wrap; font-size:13px; color:var(--tinta2); margin-bottom:14px}
-.p-linha span{background:var(--plano); border:1px solid var(--borda); border-radius:999px; padding:3px 10px}
-.p-linha b{color:var(--tinta)}
-.campos{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; align-items:end; margin-bottom:10px}
-.campos label{display:flex; flex-direction:column; gap:3px; font-size:12px; color:var(--mudo)}
-.campos input{width:100%; background:var(--plano); color:var(--tinta); border:1px solid var(--borda); border-radius:8px; padding:9px 10px; font:inherit; font-size:16px; font-variant-numeric:tabular-nums}
-.campos input:focus{outline:2px solid var(--serie); outline-offset:-1px}
-.pct{text-align:center; font-size:12px; color:var(--mudo)}
-.pct b{display:block; font-size:22px; color:var(--tinta); font-variant-numeric:tabular-nums}
-.pct b.baixo{color:var(--tinta-critico)} .pct b.medio{color:var(--tinta-aviso)} .pct b.alto{color:var(--tinta-bom)}
-.mini{height:6px; background:var(--trilho); border-radius:3px; overflow:hidden; margin-bottom:12px} .mini i{display:block; height:100%; background:var(--serie)}
-.botoes{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:16px}
-.bs{cursor:pointer; font:inherit; font-size:14px; min-height:44px; border-radius:8px; border:1px solid var(--borda); background:var(--superficie); color:var(--tinta2)}
-.bs:hover{color:var(--tinta)}
-.bs.on.nao{background:var(--critico); border-color:var(--critico); color:#fff}
-.bs.on.parcial{background:var(--aviso); border-color:var(--aviso); color:#1a1300}
-.bs.on.completo{background:var(--bom); border-color:var(--bom); color:#fff}
-.p-dia{display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--mudo); margin-bottom:8px}
-.p-dia input{background:var(--plano); color:var(--tinta); border:1px solid var(--borda); border-radius:8px; padding:9px 10px; font:inherit; font-size:16px}
-.p-nota{font-size:12px; color:var(--mudo); min-height:16px}
-.p-sem{font-size:12.5px; color:var(--tinta2); background:var(--plano); border:1px solid var(--borda); border-left:3px solid var(--serie); border-radius:8px; padding:8px 10px; margin-top:10px}
-@media (max-width:760px){
-  .painel{top:auto; width:100%; max-height:88vh; border-left:0; border-top:1px solid var(--borda); border-radius:16px 16px 0 0; transform:translateY(105%)}
-  .painel.on{transform:none}
-}
-</style>
 <div class="fundo" id="fundo"></div>
 <aside class="painel" id="painel" aria-hidden="true">
   <div class="p-top"><span class="id" id="p-id"></span><span id="p-aulas"></span><button class="fechar" id="fechar" aria-label="Fechar">×</button></div>
   <div class="p-corpo">
-    <h2 id="p-tit"></h2>
-    <p class="p-foco" id="p-foco"></p>
-    <div class="p-linha"><span>Meta: <b id="p-meta"></b></span><span id="p-semana"></span></div>
-    <div class="campos">
-      <label>Questões feitas<input type="number" min="0" inputmode="numeric" id="p-feitas"></label>
-      <label>Acertos<input type="number" min="0" inputmode="numeric" id="p-acertos"></label>
-      <div class="pct">acerto<b id="p-pct">—</b></div>
+    <div id="modo-sessao">
+      <h2 id="p-tit"></h2>
+      <p class="p-foco" id="p-foco"></p>
+      <div class="p-linha"><span>Meta: <b id="p-meta"></b></span><span id="p-semana"></span></div>
+      <div class="campos">
+        <label>Questões feitas<input type="number" min="0" inputmode="numeric" id="p-feitas"></label>
+        <label>Acertos<input type="number" min="0" inputmode="numeric" id="p-acertos"></label>
+        <div class="pct">acerto<b id="p-pct">—</b></div>
+      </div>
+      <div class="mini"><i id="p-mini"></i></div>
+      <div class="botoes">
+        <button class="bs nao" data-st="nao">Não fiz</button>
+        <button class="bs parcial" data-st="parcial">Parcial</button>
+        <button class="bs completo" data-st="completo">Completo</button>
+      </div>
+      <div class="dois form on" style="display:grid">
+        <label>Começa em<input type="date" id="p-data"></label>
+        <label>Dura (dias)<input type="number" min="1" max="60" inputmode="numeric" id="p-dur"></label>
+      </div>
+      <div class="p-nota" id="p-nota"></div>
+      <div class="p-sem" id="p-sem"></div>
+      <button class="btn excluir" id="p-excluir">Excluir esta sessão</button>
     </div>
-    <div class="mini"><i id="p-mini"></i></div>
-    <div class="botoes">
-      <button class="bs nao" data-st="nao">Não fiz</button>
-      <button class="bs parcial" data-st="parcial">Parcial</button>
-      <button class="bs completo" data-st="completo">Completo</button>
-    </div>
-    <label class="p-dia">Dia da sessão<input type="date" id="p-data" min="2026-12-15" max="2027-02-10"></label>
-    <div class="p-nota" id="p-nota"></div>
-    <div class="p-sem" id="p-sem"></div>
+    <form class="form" id="form-nova" novalidate>
+      <h2 style="margin:4px 0 0">Nova sessão</h2>
+      <label>Título<input id="n-tit" maxlength="80" placeholder="Ex.: Revisão de DFC"></label>
+      <label>Aulas ou assunto<input id="n-aulas" maxlength="40" placeholder="Ex.: Aula 16"></label>
+      <label>O que cobrar nas questões<input id="n-foco" maxlength="200" placeholder="Opcional"></label>
+      <div class="tres">
+        <label>Meta mínima<input type="number" id="n-min" min="1" max="200" value="10" inputmode="numeric"></label>
+        <label>Meta máxima<input type="number" id="n-max" min="1" max="200" value="12" inputmode="numeric"></label>
+        <label>Dura (dias)<input type="number" id="n-dur" min="1" max="60" value="1" inputmode="numeric"></label>
+      </div>
+      <div class="dois" style="grid-template-columns:1fr 1fr">
+        <label>Começa em<input type="date" id="n-data"></label>
+        <label>Bloco<select id="n-bloco">
+          <option value="demo">Demonstrações</option><option value="fund">Fundamentos</option><option value="ativo">Ativo</option>
+          <option value="pass">Passivo e PL</option><option value="cpc">CPCs</option><option value="grupo">Avançada</option>
+          <option value="extra" selected>Outro</option></select></label>
+      </div>
+      <div class="msg" id="n-msg"></div>
+      <button class="btn forte" type="submit">Criar sessão</button>
+    </form>
   </div>
 </aside>
-
 </div>
 
 <script>
 {
 const DADOS = {"semanas": [{"n": 1, "ini": "2026-12-15", "fim": "2026-12-20", "datas": "15/12 a 20/12", "meta": "Escrever de memória a estrutura da DRE e as 3 seções da DFC.", "sessoes": [{"id": "S01", "aulas": [16], "titulo": "DFC: classificação", "foco": "Caixa e equivalentes; o que vai em FCO, FCI e FCF.", "meta": "12 a 15 questões", "min": 12, "max": 15, "bloco": "demo"}, {"id": "S02", "aulas": [14], "titulo": "DRE: estrutura", "foco": "Da receita bruta ao lucro bruto; deduções.", "meta": "10 a 12 questões", "min": 10, "max": 12, "bloco": "demo"}]}, {"n": 2, "ini": "2026-12-21", "fim": "2026-12-27", "datas": "21/12 a 27/12", "meta": "Montar a DVA de memória e saber a ordem de absorção de prejuízos.", "sessoes": [{"id": "S03", "aulas": [10], "titulo": "Provisões (CPC 25)", "foco": "Provisão × passivo contingente × ativo contingente.", "meta": "12 a 15 questões", "min": 12, "max": 15, "bloco": "pass"}, {"id": "S04", "aulas": [17], "titulo": "DVA: estrutura", "foco": "Geração e distribuição do valor adicionado.", "meta": "10 a 12 questões", "min": 10, "max": 12, "bloco": "demo"}, {"id": "S05", "aulas": [2], "titulo": "Partidas dobradas", "foco": "Débito e crédito; natureza das contas; balancete.", "meta": "12 a 15 questões", "min": 12, "max": 15, "bloco": "fund"}, {"id": "S06", "aulas": [15], "titulo": "DLPA, DMPL e DRA", "foco": "Estrutura da DLPA; absorção de prejuízos.", "meta": "10 a 12 questões", "min": 10, "max": 12, "bloco": "demo"}]}, {"n": 3, "ini": "2026-12-28", "fim": "2027-01-03", "datas": "28/12 a 03/01", "meta": "Calcular uma DRE completa até o lucro líquido.", "sessoes": [{"id": "S07", "aulas": [23], "titulo": "MEP: coligadas", "foco": "Influência significativa; lançamentos do MEP.", "meta": "10 a 12 questões", "min": 10, "max": 12, "bloco": "grupo"}, {"id": "S08", "aulas": [14], "titulo": "DRE: até o lucro líquido", "foco": "IR/CSLL e participações até o lucro líquido.", "meta": "6 a 8 de cálculo", "min": 6, "max": 8, "bloco": "demo"}, {"id": "S09", "aulas": [7], "titulo": "Impairment (CPC 01)", "foco": "Valor recuperável; perda e reversão.", "meta": "10 a 12 questões", "min": 10, "max": 12, "bloco": "ativo"}, {"id": "S10", "aulas": [18], "titulo": "CPC 00", "foco": "Características qualitativas; ativo e passivo.", "meta": "12 a 15 questões", "min": 12, "max": 15, "bloco": "cpc"}]}, {"n": 4, "ini": "2027-01-04", "fim": "2027-01-10", "datas": "04/01 a 10/01", "meta": "Montar o FCO pelo método indireto partindo do lucro líquido.", "sessoes": [{"id": "S11", "aulas": [16], "titulo": "DFC: método indireto", "foco": "FCO a partir do lucro líquido.", "meta": "5 a 7 de cálculo", "min": 5, "max": 7, "bloco": "demo"}, {"id": "S12", "aulas": [12], "titulo": "PL 1", "foco": "Capital social; reservas de capital; tesouraria.", "meta": "12 a 15 questões", "min": 12, "max": 15, "bloco": "pass"}, {"id": "S13", "aulas": [20], "titulo": "CPC 28", "foco": "PPI ao custo ou valor justo; transferências.", "meta": "10 a 12 questões", "min": 10, "max": 12, "bloco": "cpc"}, {"id": "S14", "aulas": [19], "titulo": "CPC 26", "foco": "Conjunto completo das DCs; circulante.", "meta": "12 a 15 questões", "min": 12, "max": 15, "bloco": "demo"}]}, {"n": 5, "ini": "2027-01-11", "fim": "2027-01-17", "datas": "11/01 a 17/01", "meta": "Calcular a distribuição da DVA e fazer o total fechar.", "sessoes": [{"id": "S15", "aulas": [26], "titulo": "Tributos sobre o lucro", "foco": "Diferenças temporárias; IR diferido.", "meta": "8 a 10 questões", "min": 8, "max": 10, "bloco": "grupo"}, {"id": "S16", "aulas": [17], "titulo": "DVA: cálculo", "foco": "Distribuição: pessoal, impostos, terceiros, próprios.", "meta": "5 a 7 de cálculo", "min": 5, "max": 7, "bloco": "demo"}, {"id": "S17", "aulas": [4], "titulo": "Balanço Patrimonial", "foco": "Grupos do Balanço; PECLD.", "meta": "12 a 15 questões", "min": 12, "max": 15, "bloco": "fund"}, {"id": "S18", "aulas": [11], "titulo": "Operações diversas", "foco": "Duplicatas descontadas; debêntures; JSCP.", "meta": "10 a 12 questões", "min": 10, "max": 12, "bloco": "pass"}]}, {"n": 6, "ini": "2027-01-18", "fim": "2027-01-24", "datas": "18/01 a 24/01", "meta": "Seguir o lucro da DRE até a DLPA e a DMPL na mesma questão.", "sessoes": [{"id": "S19", "aulas": [14, 15], "titulo": "DRE → DLPA → DMPL", "foco": "Lucro da DRE indo para DLPA e DMPL.", "meta": "4 a 6 questões longas", "min": 4, "max": 6, "bloco": "demo"}, {"id": "S20", "aulas": [8], "titulo": "Intangível", "foco": "Reconhecimento; pesquisa × desenvolvimento.", "meta": "10 a 12 questões", "min": 10, "max": 12, "bloco": "ativo"}, {"id": "S21", "aulas": [27], "titulo": "Receita (CPC 47)", "foco": "As 5 etapas da receita.", "meta": "10 a 12 questões", "min": 10, "max": 12, "bloco": "grupo"}, {"id": "S22", "aulas": [16], "titulo": "DFC: questões completas", "foco": "Questões completas, métodos direto e indireto.", "meta": "5 a 7 de cálculo", "min": 5, "max": 7, "bloco": "demo"}]}, {"n": 7, "ini": "2027-01-25", "fim": "2027-01-31", "datas": "25/01 a 31/01", "meta": "Resolver DFC e DVA da mesma empresa na mesma sessão.", "sessoes": [{"id": "S23", "aulas": [0, 1], "titulo": "Conceitos e situação líquida", "foco": "Equação patrimonial; situação líquida; fatos.", "meta": "12 a 15 questões", "min": 12, "max": 15, "bloco": "fund"}, {"id": "S24", "aulas": [13], "titulo": "PL 2", "foco": "Destinação do lucro; reservas; dividendos.", "meta": "12 a 15 questões", "min": 12, "max": 15, "bloco": "pass"}, {"id": "S25", "aulas": [22], "titulo": "Arrendamentos", "foco": "Direito de uso e passivo de arrendamento.", "meta": "10 a 12 questões", "min": 10, "max": 12, "bloco": "cpc"}, {"id": "S26", "aulas": [17, 16], "titulo": "DVA + DFC juntas", "foco": "Mesma empresa nas duas demonstrações.", "meta": "4 a 6 de cálculo", "min": 4, "max": 6, "bloco": "demo"}]}, {"n": 8, "ini": "2027-02-01", "fim": "2027-02-07", "datas": "01/02 a 07/02", "meta": "Acertar 70% ou mais no rodízio das demonstrações.", "sessoes": [{"id": "S27", "aulas": [3], "titulo": "Competência e caixa", "foco": "Competência × caixa; adiantamentos; descontos.", "meta": "12 a 15 questões", "min": 12, "max": 15, "bloco": "fund"}, {"id": "S28", "aulas": [24, 25], "titulo": "Consolidação e combinação de negócios", "foco": "Controle; eliminações; goodwill; compra vantajosa.", "meta": "10 a 12 questões", "min": 10, "max": 12, "bloco": "grupo"}, {"id": "S29", "aulas": [5, 6], "titulo": "Estoques e imobilizado", "foco": "CMV; PEPS × média; depreciação; baixa.", "meta": "10 a 12 questões", "min": 10, "max": 12, "bloco": "ativo"}, {"id": "S30", "aulas": [14, 15, 16, 17, 19], "titulo": "Rodízio das demonstrações", "foco": "Questões misturadas de todas as demonstrações.", "meta": "12 a 14 questões", "min": 12, "max": 14, "bloco": "demo"}]}, {"n": 9, "ini": "2027-02-08", "fim": "2027-02-10", "datas": "08/02 a 10/02", "meta": "Simulado final com tempo controlado.", "sessoes": [{"id": "S31", "aulas": [21, 9], "titulo": "CPC 31 + Passivo e AVP", "foco": "Mantido para venda; passivo circulante × não circulante; AVP.", "meta": "12 a 15 questões", "min": 12, "max": 15, "bloco": "pass"}, {"id": "S32", "aulas": [], "titulo": "Misto geral + caderno de erros", "foco": "Questões sorteadas de qualquer aula.", "meta": "15 questões + caderno", "min": 15, "max": 15, "bloco": "mix"}, {"id": "S33", "aulas": [], "titulo": "Simulado final", "foco": "20 questões em 45 min.", "meta": "20 questões cronometradas", "min": 20, "max": 20, "bloco": "mix"}]}], "aulas": {"0": "Conceitos básicos", "1": "Situação líquida e equação fundamental", "2": "Plano de contas e partidas dobradas", "3": "Regime de competência e caixa", "4": "Balanço Patrimonial", "5": "Estoques (CPC 16)", "6": "Ativo imobilizado", "7": "Impairment (CPC 01)", "8": "Intangível (CPC 04)", "9": "Passivo e AVP", "10": "Provisões (CPC 25)", "11": "Operações diversas", "12": "Patrimônio Líquido 1", "13": "Patrimônio Líquido 2", "14": "DRE", "15": "DLPA, DMPL e DRA", "16": "DFC (CPC 03)", "17": "DVA (CPC 09)", "18": "CPC 00 Estrutura conceitual", "19": "CPC 26 Apresentação das DCs", "20": "CPC 28 Propriedade p/ investimento", "21": "CPC 31 Mantido para venda", "22": "CPC 06 Arrendamentos", "23": "CPC 18 Coligadas (MEP)", "24": "CPC 36 Consolidação", "25": "CPC 15 Combinação de negócios", "26": "CPC 32 Tributos sobre o lucro", "27": "CPC 47 Receita de contrato"}, "blocos": {"demo": "Demonstrações (Aulas 14 a 17 e 19)", "fund": "Fundamentos (Aulas 00 a 04)", "ativo": "Ativo (Aulas 05 a 08)", "pass": "Passivo e PL (Aulas 09 a 13)", "cpc": "CPCs (Aulas 18, 20 a 22)", "grupo": "Avançada (Aulas 23 a 27)"}};
-const CHAVE = "revisao-contabilidade:v1";
+const CHAVE = "revisao-contabilidade:v2", CHAVE_V1 = "revisao-contabilidade:v1";
 const ROTULO = {completo:"Completo", parcial:"Parcial", nao:"Não fiz"};
 const ABREV = {completo:"✓", parcial:"parcial", nao:"não fiz"};
+const BLOCOS = ["demo","fund","ativo","pass","cpc","grupo","mix","extra"];
+const MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const MESES_L = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const COR_MES = m => ["m1","m2","m3","m4","m5","m12"][(m) % 6]; // 0=jan
 const FERIADOS = {
   "2026-12-24":"Véspera de Natal", "2026-12-25":"Natal", "2026-12-31":"Véspera de Ano Novo",
   "2027-01-01":"Ano Novo", "2027-01-20":"São Sebastião (RJ)",
-  "2027-02-08":"Carnaval", "2027-02-09":"Carnaval", "2027-02-10":"Cinzas"
+  "2027-02-08":"Carnaval", "2027-02-09":"Carnaval", "2027-02-10":"Cinzas",
+  "2027-03-26":"Sexta-feira Santa", "2027-03-28":"Páscoa", "2027-04-21":"Tiradentes",
+  "2027-04-23":"São Jorge (RJ)", "2027-05-01":"Dia do Trabalho", "2027-05-27":"Corpus Christi"
 };
-const MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
-const INI = "2026-12-15", FIM = "2027-02-10";
+const INI = "2026-12-15", FIM_PADRAO = "2027-02-10";
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const chave = dt => `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;
 const deChave = s => { const [a,m,d] = s.split("-").map(Number); return new Date(a, m-1, d); };
 const soma = (dt, n) => { const x = new Date(dt); x.setDate(x.getDate() + n); return x; };
+const somaK = (k, n) => chave(soma(deChave(k), n));
+const difDias = (a, b) => Math.round((deChave(b) - deChave(a)) / 864e5);
+const dataOk = s => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(deChave(s));
 const HOJE = chave(new Date());
-const brData = k => k.split("-").reverse().join("/");
+const limpo = v => (v === "" || v === undefined || v === null) ? "" : v;
+const inteiro = (v, a, b) => Math.min(b, Math.max(a, parseInt(v, 10) || a));
 
+// ---------- plano base ----------
 const SEMANAS = DADOS.semanas;
-const TODAS = []; const POR_ID = {};
+const SEG0 = soma(deChave(INI), -((deChave(INI).getDay() + 6) % 7)); // segunda 14/12
+const BASE = {};
 SEMANAS.forEach(w => {
-  const seg = soma(deChave(w.ini), -((deChave(w.ini).getDay() + 6) % 7)); // segunda da semana
-  w.seg = seg;
-  const padrao = w.n === 1 ? [3,5] : w.n === 9 ? [0,1,2] : (w.n === 2 || w.n === 3) ? [0,1,2,5] : [0,1,3,5]; // fora das vésperas de Natal e Ano Novo
-  w.sessoes.forEach((s, k) => {
-    const x = {...s, semana:w.n, padrao: chave(soma(seg, padrao[k]))};
-    TODAS.push(x); POR_ID[x.id] = x;
-  });
+  const seg = soma(SEG0, (w.n - 1) * 7);
+  const padrao = w.n === 1 ? [3,5] : w.n === 9 ? [0,1,2] : (w.n === 2 || w.n === 3) ? [0,1,2,5] : [0,1,3,5];
+  w.sessoes.forEach((s, k) => { BASE[s.id] = {...s, semana:w.n, padrao: chave(soma(seg, padrao[k])), base:true}; });
 });
 
-let EST = {}, ABERTO = null;
-const est = id => EST[id] || {};
-const limpo = v => (v === "" || v === undefined || v === null) ? "" : v;
+// ---------- estado ----------
+let ST = {sessoes:{}, extras:{}, config:{}};   // cada entrada tem t (hora da última mudança)
+let ABERTO = null, sujos = new Set();
+const est = id => ST.sessoes[id] || {};
+const fimPlano = () => (ST.config.fim && dataOk(ST.config.fim.v)) ? ST.config.fim.v : FIM_PADRAO;
+function defs(){
+  const l = Object.values(BASE);
+  Object.entries(ST.extras).forEach(([id, x]) => { if (!x.apagado) l.push({id, titulo:x.titulo, foco:x.foco || "", aulasTxt:x.aulas || "", min:x.min, max:x.max, bloco:x.bloco, padrao:x.padrao, extra:true}); });
+  return l;
+}
+let TODAS = [], POR_ID = {};
+function recalcular(){
+  TODAS = defs(); POR_ID = Object.fromEntries(TODAS.map(s => [s.id, s]));
+  TODAS.filter(s => s.extra).sort((a,b) => a.id < b.id ? -1 : 1).forEach((s, i) => s.rot = "N" + String(i + 1).padStart(2, "0"));
+}
+const rot = id => (POR_ID[id] && POR_ID[id].rot) || id;
 const diaDe = id => est(id).dia || POR_ID[id].padrao;
-const semAtual = () => { const w = SEMANAS.find(w => HOJE >= w.ini && HOJE <= w.fim); return w ? w.n : (HOJE < INI ? 1 : 9); };
+const durDe = id => inteiro(est(id).dur || 1, 1, 60);
+const fimDe = id => somaK(diaDe(id), durDe(id) - 1);
+const nSemana = k => Math.floor(difDias(chave(SEG0), k) / 7) + 1;
+const semAtual = () => Math.max(1, nSemana(HOJE));
 
 function sync(c, t){ $("sync").className = "sync " + c; $("sync-txt").textContent = t; }
 function cores(lista){
@@ -292,35 +354,56 @@ function cores(lista){
 }
 
 // ---------- calendário ----------
-function evHTML(s){
+function evHTML(s, k){
+  const ini = diaDe(s.id), fim = fimDe(s.id), dur = durDe(s.id);
   const e = est(s.id), st = e.status || "", f = limpo(e.feitas);
   const meta = s.min === s.max ? `${s.min}` : `${s.min}–${s.max}`;
-  return `<button class="ev ${st}" style="--c:var(--b-${s.bloco})" data-id="${s.id}" draggable="true" title="${esc(s.titulo)}">
-    <span class="t1"><span class="id">${s.id}</span><span class="tit">${esc(s.titulo)}</span></span>
-    <span class="t2"><span>${f === "" ? "0" : f}/${meta}</span><span class="st">${ABREV[st] || ""}</span></span></button>`;
+  const primeiro = k === ini || deChave(k).getDay() === 1; // início da sessão ou começo da linha
+  const ultimo = k === fim;
+  const alca = ultimo ? `<span class="alca" data-alca="1" title="Arraste para mudar a duração"></span>` : "";
+  if (k !== ini && !primeiro){
+    return `<button class="ev cont ${st}" style="--c:var(--b-${s.bloco})" data-id="${s.id}" data-k="${k}" title="${esc(s.titulo)} (continuação)">
+      <span class="t1"><span class="id">↳ ${rot(s.id)}</span></span>${alca}</button>`;
+  }
+  const extraDur = dur > 1 ? ` · ${dur} dias` : "";
+  return `<button class="ev ${st}${k !== ini ? " cont" : ""}" style="--c:var(--b-${s.bloco})" data-id="${s.id}" data-k="${k}" title="${esc(s.titulo)}">
+    <span class="t1"><span class="id">${k !== ini ? "↳ " : ""}${rot(s.id)}</span><span class="tit">${esc(s.titulo)}</span></span>
+    <span class="t2"><span>${f === "" ? "0" : f}/${meta}${extraDur}</span><span class="st">${ABREV[st] || ""}</span></span>${alca}</button>`;
 }
 function desenhar(){
+  const fp = fimPlano();
+  let ultimo = fp;
+  TODAS.forEach(s => { const f = fimDe(s.id); if (f > ultimo) ultimo = f; });
+  const nSem = Math.max(9, nSemana(ultimo));
   const porDia = {};
-  TODAS.forEach(s => { (porDia[diaDe(s.id)] ||= []).push(s); });
+  TODAS.forEach(s => { const d = durDe(s.id), i0 = diaDe(s.id); for (let i = 0; i < d; i++){ (porDia[somaK(i0, i)] ||= []).push(s); } });
   const nomes = ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
   let h = `<div class="linha-cal dias"><div></div>${nomes.map(n => `<div>${n}</div>`).join("")}</div>`;
-  const atual = semAtual();
-  SEMANAS.forEach(w => {
-    const comp = w.sessoes.filter(s => est(s.id).status === "completo").length;
-    h += `<div class="linha-cal" id="semana-${w.n}"><div class="sem ${w.n===atual?"atual":""}" title="${esc(w.meta)}">
-      <b>Sem. ${w.n}</b><small>${comp}/${w.sessoes.length} completas</small><span class="sb">${cores(w.sessoes)}</span></div>`;
+  const atual = semAtual(), mesesVistos = new Set();
+  for (let n = 1; n <= nSem; n++){
+    const seg = soma(SEG0, (n-1)*7), kSeg = chave(seg), kDom = chave(soma(seg, 6));
+    const daSemana = TODAS.filter(s => diaDe(s.id) >= kSeg && diaDe(s.id) <= kDom);
+    const comp = daSemana.filter(s => est(s.id).status === "completo").length;
+    const w = SEMANAS[n-1];
+    h += `<div class="linha-cal" id="semana-${n}"><div class="sem ${n===atual?"atual":""}" title="${w ? esc(w.meta) : ""}">
+      <b>Sem. ${n}</b><small>${comp}/${daSemana.length} completas</small><span class="sb">${cores(daSemana)}</span></div>`;
     for (let i = 0; i < 7; i++){
-      const dt = soma(w.seg, i), k = chave(dt);
-      const fora = k < INI || k > FIM;
-      const fer = !fora && FERIADOS[k];
-      const cls = ["dia", "m" + (dt.getMonth()+1), fer?"feriado":"", fora?"fora":"", k===HOJE?"hoje":"", k<HOJE?"passado":""].join(" ");
-      const mes = (dt.getDate() === 1 || (w.n === 1 && i === 0)) ? `<em>${MESES[dt.getMonth()]}</em>` : "";
-      const evs = (porDia[k] || []).sort((a,b) => a.id < b.id ? -1 : 1).map(evHTML).join("");
-      h += `<div class="${cls}" data-dia="${k}"${fer?` title="${esc(fer)}"`:""}><span class="num">${dt.getDate()}${mes}</span>${fer?`<span class="fer">${esc(fer)}</span>`:""}${evs}</div>`;
+      const dt = soma(seg, i), k = chave(dt);
+      const fora = k < INI || k > fp;
+      const fer = FERIADOS[k];
+      if (!fora) mesesVistos.add(dt.getMonth());
+      const cls = ["dia", COR_MES(dt.getMonth()), fer && !fora ? "feriado" : "", fora ? "fora" : "", k===HOJE ? "hoje" : "", k<HOJE ? "passado" : ""].join(" ");
+      const mes = (dt.getDate() === 1 || (n === 1 && i === 0)) ? `<em>${MESES[dt.getMonth()]}</em>` : "";
+      const evs = (porDia[k] || []).sort((a,b) => (diaDe(a.id) + a.id) < (diaDe(b.id) + b.id) ? -1 : 1).map(s => evHTML(s, k)).join("");
+      const mais = k >= INI ? `<button class="mais" data-novo="${k}" title="Nova sessão neste dia">+</button>` : "";
+      h += `<div class="${cls}" data-dia="${k}"${fer?` title="${esc(fer)}"`:""}><span class="num">${dt.getDate()}${mes}</span>${fer && !fora ? `<span class="fer">${esc(fer)}</span>` : ""}${evs}${mais}</div>`;
     }
     h += `</div>`;
-  });
+  }
   $("cal").innerHTML = h;
+  $("leg-meses").innerHTML = [...mesesVistos].sort((a,b) => ((a+1)%12) - ((b+1)%12)).map(m =>
+    `<span class="mes"><i style="background:var(--${COR_MES(m)});border:1px solid var(--${COR_MES(m)}-t)"></i>${MESES_L[m]}</span>`).join("");
+  if (document.activeElement !== $("fim-plano")) $("fim-plano").value = fp;
 }
 
 function resumo(){
@@ -330,42 +413,57 @@ function resumo(){
     const f = +e.feitas || 0; feitas += f;
     if (limpo(e.acertos) !== "" && f > 0){ acertos += +e.acertos; comA += f; if (s.bloco === "demo"){ dA += +e.acertos; dF += f; } }
   });
-  const atras = TODAS.filter(s => diaDe(s.id) < HOJE && !est(s.id).status).length;
+  const atras = TODAS.filter(s => fimDe(s.id) < HOJE && !est(s.id).status).length;
   const pend = TODAS.length - c.completo - c.parcial - c.nao;
-  const dias = Math.max(0, Math.round((deChave(FIM) - deChave(HOJE))/864e5));
+  const dias = Math.max(0, difDias(HOJE, fimPlano()));
   const pa = comA ? Math.round(acertos/comA*100) : null, pd = dF ? Math.round(dA/dF*100) : null;
   const cl = p => p === null ? "" : p < 60 ? "critico" : p < 75 ? "aviso" : "bom";
-  $("pct-geral").textContent = Math.round(c.completo/TODAS.length*100) + "%";
+  $("pct-geral").textContent = (TODAS.length ? Math.round(c.completo/TODAS.length*100) : 0) + "%";
   $("barra-geral").innerHTML = cores(TODAS);
   $("pills").innerHTML = [
     `<span class="pill bom"><b>${c.completo}</b> completas</span>`,
     `<span class="pill aviso"><b>${c.parcial}</b> parciais</span>`,
     `<span class="pill critico"><b>${c.nao}</b> não feitas</span>`,
-    `<span class="pill"><b>${pend}</b> pendentes</span>`,
+    `<span class="pill"><b>${pend}</b> pendentes de ${TODAS.length}</span>`,
     `<span class="pill"><b>${feitas}</b>/${metaMin} questões</span>`,
     `<span class="pill ${cl(pa)}">Acerto geral <b>${pa===null?"—":pa+"%"}</b></span>`,
     `<span class="pill ${cl(pd)}">Acerto em demonstrações <b>${pd===null?"—":pd+"%"}</b></span>`,
     `<span class="pill ${atras?"critico":"bom"}">${atras ? `<b>${atras}</b> ${atras>1?"sessões atrasadas":"sessão atrasada"}` : "<b>Em dia</b>"}</span>`,
-    `<span class="pill"><b>${dias}</b> dias até 10/02</span>`
+    `<span class="pill"><b>${dias}</b> dias até ${fimPlano().split("-").reverse().slice(0,2).join("/")}</span>`
   ].join("");
 }
-function tudo(){ desenhar(); resumo(); if (ABERTO) preencher(false); }
+function tudo(){ recalcular(); if (ABERTO && !POR_ID[ABERTO]) fechar(); desenhar(); resumo(); if (ABERTO) preencher(false); }
 
 // ---------- painel ----------
+function abrirPainel(cor){
+  $("painel").style.setProperty("--c", `var(--b-${cor})`);
+  $("painel").classList.add("on"); $("fundo").classList.add("on"); $("painel").setAttribute("aria-hidden","false");
+}
 function abrir(id){
-  ABERTO = id; const s = POR_ID[id], w = SEMANAS[s.semana - 1];
-  $("painel").style.setProperty("--c", `var(--b-${s.bloco})`);
-  $("p-id").textContent = id;
-  $("p-aulas").innerHTML = s.aulas.length === 0 ? `<span class="aula">Todas as aulas</span>`
+  ABERTO = id; const s = POR_ID[id];
+  $("modo-sessao").classList.remove("off"); $("form-nova").classList.remove("on");
+  $("p-id").textContent = rot(id);
+  $("p-aulas").innerHTML = s.extra ? (s.aulasTxt ? `<span class="aula">${esc(s.aulasTxt)}</span>` : "")
+    : s.aulas.length === 0 ? `<span class="aula">Todas as aulas</span>`
     : s.aulas.length > 3 ? `<span class="aula">Aulas 14 a 17 + 19</span>`
     : s.aulas.map(x => `<span class="aula">Aula ${String(x).padStart(2,"0")}</span>`).join(" ");
   $("p-tit").textContent = s.titulo; $("p-foco").textContent = s.foco;
   $("p-meta").textContent = (s.min === s.max ? s.min : `${s.min} a ${s.max}`) + " questões";
-  $("p-semana").textContent = `Semana ${w.n} · ${w.datas}`;
-  $("p-sem").textContent = "Meta da semana: " + w.meta;
-  preencher(true);
-  $("painel").classList.add("on"); $("fundo").classList.add("on"); $("painel").setAttribute("aria-hidden","false");
+  const w = s.base ? SEMANAS[s.semana - 1] : null;
+  $("p-semana").textContent = w ? `Semana ${w.n} · ${w.datas}` : "Sessão criada por você";
+  $("p-sem").textContent = w ? "Meta da semana: " + w.meta : "";
+  $("p-sem").style.display = w ? "" : "none";
+  $("p-excluir").style.display = s.extra ? "" : "none";
+  preencher(true); abrirPainel(s.bloco);
   setTimeout(() => $("fechar").focus({preventScroll:true}), 50);
+}
+function abrirNova(dia){
+  ABERTO = null;
+  $("modo-sessao").classList.add("off"); $("form-nova").classList.add("on");
+  $("p-id").textContent = "Nova"; $("p-aulas").innerHTML = "";
+  $("n-tit").value = ""; $("n-aulas").value = ""; $("n-foco").value = ""; $("n-min").value = 10; $("n-max").value = 12; $("n-dur").value = 1;
+  $("n-data").value = dia || (HOJE >= INI ? HOJE : INI); $("n-msg").textContent = "";
+  abrirPainel("extra"); setTimeout(() => $("n-tit").focus(), 80);
 }
 function fechar(){
   const id = ABERTO; ABERTO = null;
@@ -373,62 +471,79 @@ function fechar(){
   const ev = id && document.querySelector(`.ev[data-id="${id}"]`); if (ev) ev.focus({preventScroll:true});
 }
 function preencher(inputs){
-  const id = ABERTO; if (!id) return;
+  const id = ABERTO; if (!id || !POR_ID[id]) return;
   const s = POR_ID[id], e = est(id), st = e.status || "";
   const f = limpo(e.feitas), a = limpo(e.acertos);
-  if (inputs || document.activeElement !== $("p-feitas")) $("p-feitas").value = f;
-  if (inputs || document.activeElement !== $("p-acertos")) $("p-acertos").value = a;
-  if (inputs || document.activeElement !== $("p-data")) $("p-data").value = diaDe(id);
+  const p1 = (el, v) => { if (inputs || document.activeElement !== el) el.value = v; };
+  p1($("p-feitas"), f); p1($("p-acertos"), a); p1($("p-data"), diaDe(id)); p1($("p-dur"), durDe(id));
   const p = (+f > 0 && a !== "") ? Math.round(+a / +f * 100) : null;
   $("p-pct").textContent = p === null ? "—" : p + "%";
   $("p-pct").className = p === null ? "" : p < 60 ? "baixo" : p < 75 ? "medio" : "alto";
   $("p-mini").style.width = Math.min(100, (+f || 0) / s.min * 100) + "%";
   document.querySelectorAll("#painel [data-st]").forEach(b => b.classList.toggle("on", b.dataset.st === st));
   const fz = FERIADOS[diaDe(id)];
-  $("p-nota").textContent = (fz ? `Dia marcado: ${fz}. ` : "") + (e.data ? `${ROTULO[st] ? ROTULO[st] + " · " : ""}registrado em ${e.data}` : "");
+  $("p-nota").textContent = (fz ? `Começa em: ${fz}. ` : "") + (durDe(id) > 1 ? `Vai até ${fimDe(id).split("-").reverse().join("/")}. ` : "") + (e.data ? `${ROTULO[st] ? ROTULO[st] + " · " : ""}registrado em ${e.data}` : "");
 }
 
-// ---------- persistência: GitHub (arquivo progresso.json no ramo "dados") ----------
+// ---------- persistência: GitHub (progresso.json no ramo "dados") ----------
 const GH = {owner:"bob2asas", repo:"revisao-contabilidade", branch:"dados", arq:"progresso.json"};
 const API = `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.arq}`;
 const CHAVE_TOKEN = "revisao-contabilidade:token";
-let timerGH = null, salvando = false, maisUma = false, sujos = new Set();
+let timerGH = null, salvando = false, maisUma = false;
 const token = () => { try{ return localStorage.getItem(CHAVE_TOKEN) || ""; }catch(e){ return ""; } };
-function lerLocal(){
-  try{ sujos = new Set(JSON.parse(localStorage.getItem(CHAVE + ":sujos")) || []); }catch(e){ sujos = new Set(); }
-  try{ return JSON.parse(localStorage.getItem(CHAVE)) || {}; }catch(e){ return {}; }
-}
-function gravarLocal(){ try{ localStorage.setItem(CHAVE, JSON.stringify(EST)); localStorage.setItem(CHAVE + ":sujos", JSON.stringify([...sujos])); }catch(e){} }
-function b64dec(s){ const bin = atob(s.replace(/\s/g, "")); return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))); }
-function b64enc(s){ let bin = ""; new TextEncoder().encode(s).forEach(b => bin += String.fromCharCode(b)); return btoa(bin); }
-function cab(){ const h = {"Accept":"application/vnd.github+json"}; const t = token(); if (t) h.Authorization = "Bearer " + t; return h; }
-async function lerRemoto(){
-  const r = await fetch(API + "?ref=" + GH.branch + "&_=" + Date.now(), {headers:cab(), cache:"no-store"});
-  if (r.status === 404) return {sessoes:{}, sha:null};
-  if (!r.ok) throw new Error("http " + r.status);
-  const j = await r.json();
-  const d = JSON.parse(b64dec(j.content || "e30="));
-  return {sessoes: d.sessoes || {}, sha: j.sha};
-}
-function limparEntrada(x){
+
+function limparSessao(x){
   const e = {};
   if (limpo(x.feitas) !== "") e.feitas = Math.max(0, parseInt(x.feitas,10) || 0);
   if (limpo(x.acertos) !== "") e.acertos = Math.max(0, parseInt(x.acertos,10) || 0);
   if (ROTULO[x.status]) e.status = x.status;
   if (typeof x.data === "string") e.data = x.data.slice(0, 10);
-  if (typeof x.dia === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.dia) && x.dia >= INI && x.dia <= FIM) e.dia = x.dia;
+  if (dataOk(x.dia) && x.dia >= INI) e.dia = x.dia;
+  if (x.dur !== undefined && +x.dur > 1) e.dur = inteiro(x.dur, 1, 60);
   if (typeof x.t === "number") e.t = x.t;
   return e;
 }
-// traz do GitHub o que for mais novo; o que foi mexido aqui e ainda não subiu fica
-function mesclar(remoto){
+function limparExtra(x){
+  if (x.apagado) return {apagado:true, t: typeof x.t === "number" ? x.t : 0};
+  if (typeof x.titulo !== "string" || !dataOk(x.padrao)) return null;
+  const min = inteiro(x.min, 1, 200);
+  return {titulo:x.titulo.slice(0,80), foco: typeof x.foco === "string" ? x.foco.slice(0,200) : "", aulas: typeof x.aulas === "string" ? x.aulas.slice(0,40) : "",
+    min, max: Math.max(min, inteiro(x.max, 1, 200)), bloco: BLOCOS.includes(x.bloco) ? x.bloco : "extra", padrao:x.padrao, t: typeof x.t === "number" ? x.t : 0};
+}
+function limparConfig(nome, x){ if (nome === "fim" && x && dataOk(x.v) && x.v >= INI) return {v:x.v, t: typeof x.t === "number" ? x.t : 0}; return null; }
+const LIMP = {sessoes:(id,x) => /^S\d\d$|^X[a-z0-9]+$/.test(id) ? limparSessao(x) : null, extras:(id,x) => /^X[a-z0-9]+$/.test(id) ? limparExtra(x) : null, config:limparConfig};
+
+function lerLocal(){
+  try{ sujos = new Set(JSON.parse(localStorage.getItem(CHAVE + ":sujos")) || []); }catch(e){ sujos = new Set(); }
+  let j = null;
+  try{ j = JSON.parse(localStorage.getItem(CHAVE)); }catch(e){}
+  if (j && j.sessoes) return {sessoes:j.sessoes || {}, extras:j.extras || {}, config:j.config || {}};
+  try{ const v1 = JSON.parse(localStorage.getItem(CHAVE_V1)) || {}; return {sessoes:v1, extras:{}, config:{}}; }catch(e){ return {sessoes:{}, extras:{}, config:{}}; }
+}
+function gravarLocal(){ try{ localStorage.setItem(CHAVE, JSON.stringify(ST)); localStorage.setItem(CHAVE + ":sujos", JSON.stringify([...sujos])); }catch(e){} }
+function b64dec(s){ const bin = atob(s.replace(/\s/g, "")); return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))); }
+function b64enc(s){ let bin = ""; new TextEncoder().encode(s).forEach(b => bin += String.fromCharCode(b)); return btoa(bin); }
+function cab(){ const h = {"Accept":"application/vnd.github+json"}; const t = token(); if (t) h.Authorization = "Bearer " + t; return h; }
+async function lerRemoto(){
+  const r = await fetch(API + "?ref=" + GH.branch + "&_=" + Date.now(), {headers:cab(), cache:"no-store"});
+  if (r.status === 404) return {dados:{sessoes:{}, extras:{}, config:{}}, sha:null};
+  if (!r.ok) throw new Error("http " + r.status);
+  const j = await r.json();
+  const d = JSON.parse(b64dec(j.content || "e30="));
+  return {dados:{sessoes:d.sessoes || {}, extras:d.extras || {}, config:d.config || {}}, sha:j.sha};
+}
+// traz o que for mais novo; o que foi mexido aqui e ainda não subiu fica
+function mesclar(rem){
   let mudou = false;
-  Object.entries(remoto).forEach(([id, x]) => {
-    if (!POR_ID[id] || !x || typeof x !== "object") return;
-    const l = EST[id], r = limparEntrada(x);
-    if (sujos.has(id) && l && (l.t || 0) >= (r.t || 0)) return;
-    if (JSON.stringify(l || {}) !== JSON.stringify(r)){ EST[id] = r; mudou = true; }
-    sujos.delete(id);
+  ["sessoes","extras","config"].forEach(grupo => {
+    Object.entries(rem[grupo] || {}).forEach(([id, x]) => {
+      if (!x || typeof x !== "object") return;
+      const r = LIMP[grupo](id, x); if (!r) return;
+      const chaveS = grupo + "/" + id, l = ST[grupo][id];
+      if (sujos.has(chaveS) && l && (l.t || 0) >= (r.t || 0)) return;
+      if (JSON.stringify(l || {}) !== JSON.stringify(r)){ ST[grupo][id] = r; mudou = true; }
+      sujos.delete(chaveS);
+    });
   });
   return mudou;
 }
@@ -438,8 +553,8 @@ function statusPronto(){
   else sync("ok", "Sincronizado com o GitHub");
   $("aviso-local").classList.toggle("on", !token());
 }
-function agendar(id){
-  EST[id].t = Date.now(); sujos.add(id); gravarLocal();
+function marcar(grupo, id){
+  ST[grupo][id].t = Date.now(); sujos.add(grupo + "/" + id); gravarLocal();
   if (!token()){ statusPronto(); return; }
   sync("salvando", "Salvando…");
   clearTimeout(timerGH); timerGH = setTimeout(enviar, 1500);
@@ -453,15 +568,15 @@ async function enviar(){
     for (let tent = 0; tent < 3 && !ok; tent++){
       const rem = await lerRemoto();
       const enviados = [...sujos];
-      const base = {};
-      Object.entries(rem.sessoes).forEach(([id, x]) => { if (POR_ID[id]) base[id] = limparEntrada(x); });
-      enviados.forEach(id => { const l = EST[id] || {}, x = base[id]; if (!x || (l.t || 0) >= (x.t || 0)) base[id] = {...l}; });
+      const base = {sessoes:{}, extras:{}, config:{}};
+      ["sessoes","extras","config"].forEach(g => Object.entries(rem.dados[g]).forEach(([id, x]) => { const r = x && LIMP[g](id, x); if (r) base[g][id] = r; }));
+      enviados.forEach(cs => { const [g, id] = cs.split("/"); const l = ST[g] && ST[g][id]; if (!l) return; const x = base[g][id]; if (!x || (l.t || 0) >= (x.t || 0)) base[g][id] = {...l}; });
       const body = {message: "progresso " + new Date().toLocaleString("pt-BR"), branch: GH.branch,
-        content: b64enc(JSON.stringify({versao:1, atualizado:new Date().toISOString(), sessoes:base}, null, 1))};
+        content: b64enc(JSON.stringify({versao:2, atualizado:new Date().toISOString(), ...base}, null, 1))};
       if (rem.sha) body.sha = rem.sha;
       const r = await fetch(API, {method:"PUT", headers:{...cab(), "Content-Type":"application/json"}, body:JSON.stringify(body)});
       if (r.ok){
-        enviados.forEach(id => { if ((EST[id] && EST[id].t || 0) <= (base[id] && base[id].t || 0)) sujos.delete(id); });
+        enviados.forEach(cs => { const [g, id] = cs.split("/"); const l = ST[g][id], b = base[g][id]; if (!l || !b || (l.t || 0) <= (b.t || 0)) sujos.delete(cs); });
         if (mesclar(base)) tudo();
         gravarLocal(); ok = true;
       } else if (r.status === 401 || r.status === 403){
@@ -477,10 +592,10 @@ async function enviar(){
   if (maisUma){ maisUma = false; enviar(); }
 }
 async function puxar(){
-  if (salvando) return;
+  if (salvando || ARR) return;
   try{
     const rem = await lerRemoto();
-    if (mesclar(rem.sessoes)) tudo();
+    if (mesclar(rem.dados)) tudo();
     gravarLocal();
     if (sujos.size && token()) enviar(); else statusPronto();
   }catch(e){ sync("erro", "Sem conexão com o GitHub"); }
@@ -488,18 +603,25 @@ async function puxar(){
 const hojeTxt = () => new Date().toLocaleDateString("pt-BR");
 
 function mudar(id, fn){
-  const e = EST[id] = {...est(id)}; fn(e, POR_ID[id]);
-  tudo(); agendar(id);
+  const e = ST.sessoes[id] = {...est(id)}; fn(e, POR_ID[id]);
+  if (e.dur !== undefined && +e.dur <= 1) delete e.dur;
+  tudo(); marcar("sessoes", id);
 }
+function garantirFim(k){ if (k > fimPlano()){ ST.config.fim = {v:k}; marcar("config", "fim"); } }
 function mover(id, dia){
-  if (!dia || dia < INI || dia > FIM) return;
+  if (!dataOk(dia) || dia < INI) return;
   mudar(id, e => { if (dia === POR_ID[id].padrao) delete e.dia; else e.dia = dia; });
+  garantirFim(fimDe(id)); tudo();
+}
+function durar(id, n){
+  n = inteiro(n, 1, 60);
+  mudar(id, e => { e.dur = n; });
+  garantirFim(fimDe(id)); tudo();
 }
 
-// ---------- eventos ----------
-$("cal").addEventListener("click", ev => { const b = ev.target.closest(".ev"); if (b) abrir(b.dataset.id); });
+// ---------- eventos do painel ----------
 $("fechar").onclick = fechar; $("fundo").onclick = fechar;
-document.addEventListener("keydown", ev => { if (ev.key === "Escape" && ABERTO) fechar(); });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && $("painel").classList.contains("on")) fechar(); });
 ["p-feitas","p-acertos"].forEach(idc => $(idc).addEventListener("input", ev => {
   const id = ABERTO; if (!id) return;
   const v = ev.target.value === "" ? "" : Math.max(0, parseInt(ev.target.value, 10) || 0);
@@ -514,25 +636,112 @@ document.addEventListener("keydown", ev => { if (ev.key === "Escape" && ABERTO) 
 }));
 document.querySelectorAll("#painel [data-st]").forEach(b => b.onclick = () => {
   const id = ABERTO; if (!id) return;
-  mudar(id, e => { if (e.status === b.dataset.st){ delete e.status; delete e.data; } else { e.status = b.dataset.st; e.data = hojeTxt(); } }, true);
+  mudar(id, e => { if (e.status === b.dataset.st){ delete e.status; delete e.data; } else { e.status = b.dataset.st; e.data = hojeTxt(); } });
 });
 $("p-data").addEventListener("change", ev => { if (ABERTO) mover(ABERTO, ev.target.value); });
+$("p-dur").addEventListener("change", ev => { if (ABERTO && ev.target.value !== "") durar(ABERTO, ev.target.value); });
+$("p-excluir").onclick = () => {
+  const id = ABERTO; if (!id || !POR_ID[id] || !POR_ID[id].extra) return;
+  if ($("p-excluir").dataset.conf !== "1"){ $("p-excluir").dataset.conf = "1"; $("p-excluir").textContent = "Toque de novo para excluir"; setTimeout(() => { $("p-excluir").dataset.conf = ""; $("p-excluir").textContent = "Excluir esta sessão"; }, 3000); return; }
+  $("p-excluir").dataset.conf = ""; $("p-excluir").textContent = "Excluir esta sessão";
+  ST.extras[id] = {apagado:true}; fechar(); tudo(); marcar("extras", id);
+};
+$("form-nova").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const tit = $("n-tit").value.trim(), dia = $("n-data").value;
+  if (!tit){ $("n-msg").textContent = "Dê um título para a sessão."; return; }
+  if (!dataOk(dia) || dia < INI){ $("n-msg").textContent = "Escolha um dia a partir de 15/12/2026."; return; }
+  const min = inteiro($("n-min").value, 1, 200), max = Math.max(min, inteiro($("n-max").value, 1, 200));
+  const id = "X" + Date.now().toString(36);
+  ST.extras[id] = {titulo:tit, aulas:$("n-aulas").value.trim(), foco:$("n-foco").value.trim(), min, max, bloco:$("n-bloco").value, padrao:dia};
+  recalcular(); marcar("extras", id);
+  const d = inteiro($("n-dur").value, 1, 60);
+  if (d > 1){ ST.sessoes[id] = {dur:d}; marcar("sessoes", id); }
+  garantirFim(somaK(dia, d - 1));
+  tudo(); abrir(id);
+});
 
-// arrastar e soltar (computador)
-let ARR = null;
-$("cal").addEventListener("dragstart", ev => { const b = ev.target.closest(".ev"); if (!b) return; ARR = b.dataset.id; b.classList.add("arrastando"); ev.dataTransfer.effectAllowed = "move"; try{ ev.dataTransfer.setData("text/plain", ARR); }catch(e){} });
-$("cal").addEventListener("dragend", () => { ARR = null; document.querySelectorAll(".alvo,.arrastando").forEach(x => x.classList.remove("alvo","arrastando")); });
-$("cal").addEventListener("dragover", ev => { const d = ev.target.closest(".dia"); if (!ARR || !d || d.classList.contains("fora")) return; ev.preventDefault(); document.querySelectorAll(".alvo").forEach(x => x !== d && x.classList.remove("alvo")); d.classList.add("alvo"); });
-$("cal").addEventListener("drop", ev => { const d = ev.target.closest(".dia"); if (!ARR || !d || d.classList.contains("fora")) return; ev.preventDefault(); const id = ARR; ARR = null; mover(id, d.dataset.dia); });
+// ---------- plano ----------
+$("fim-plano").addEventListener("change", ev => { const v = ev.target.value; if (dataOk(v) && v >= INI){ ST.config.fim = {v}; tudo(); marcar("config", "fim"); } });
+const maisSemana = () => { ST.config.fim = {v: somaK(fimPlano(), 7)}; tudo(); marcar("config", "fim"); };
+$("mais-semana").onclick = maisSemana; $("mais-semana2").onclick = maisSemana;
+$("nova").onclick = () => abrirNova();
+
+// ---------- arrastar (mouse e toque) ----------
+let ARR = null, ignorarClique = false;
+const cal = $("cal");
+function alvoEm(x, y){ const el = document.elementFromPoint(x, y); const d = el && el.closest(".dia"); return d && d.dataset.dia >= INI ? d : null; }
+function comecar(){
+  if (!ARR || ARR.iniciou) return;
+  ARR.iniciou = true; clearTimeout(ARR.timer);
+  if (navigator.vibrate) try{ navigator.vibrate(15); }catch(e){}
+  document.querySelectorAll(`.ev[data-id="${ARR.id}"]`).forEach(x => x.classList.add("arrastando"));
+  if (ARR.modo === "mover"){
+    const g = ARR.el.cloneNode(true); g.classList.add("fantasma"); g.classList.remove("arrastando"); g.style.left = ARR.x + "px"; g.style.top = ARR.y + "px";
+    document.body.appendChild(g); ARR.g = g;
+  }
+  $("dica-arr").textContent = ARR.modo === "mover" ? "Solte no dia desejado" : "Solte no último dia da sessão";
+  $("dica-arr").classList.add("on");
+}
+function encerrar(aplicar){
+  if (!ARR) return;
+  const a = ARR; ARR = null; clearTimeout(a.timer);
+  if (a.g) a.g.remove();
+  document.querySelectorAll(".alvo,.arrastando").forEach(x => x.classList.remove("alvo","arrastando"));
+  $("dica-arr").classList.remove("on");
+  if (!a.iniciou) return;
+  ignorarClique = true; setTimeout(() => ignorarClique = false, 350);
+  if (!aplicar || !a.alvo) return;
+  const k = a.alvo;
+  if (a.modo === "mover"){
+    // ao arrastar um trecho de continuação, mantém o deslocamento dentro da sessão
+    const desloc = a.k ? difDias(diaDe(a.id), a.k) : 0;
+    const novo = somaK(k, -desloc);
+    mover(a.id, novo < INI ? INI : novo);
+  } else {
+    const n = difDias(diaDe(a.id), k) + 1;
+    if (n >= 1) durar(a.id, n);
+  }
+}
+cal.addEventListener("pointerdown", ev => {
+  const b = ev.target.closest(".ev"); if (!b || (ev.pointerType === "mouse" && ev.button !== 0)) return;
+  const alca = ev.target.closest("[data-alca]");
+  ARR = {id:b.dataset.id, k:b.dataset.k, el:b, modo: alca ? "durar" : "mover", x0:ev.clientX, y0:ev.clientY, x:ev.clientX, y:ev.clientY, iniciou:false, toque: ev.pointerType !== "mouse", alvo:null};
+  if (alca){ ev.preventDefault(); comecar(); }
+  else if (ARR.toque) ARR.timer = setTimeout(comecar, 380);
+});
+document.addEventListener("pointermove", ev => {
+  if (!ARR) return;
+  ARR.x = ev.clientX; ARR.y = ev.clientY;
+  const dx = ev.clientX - ARR.x0, dy = ev.clientY - ARR.y0, d = Math.hypot(dx, dy);
+  if (!ARR.iniciou){
+    if (ARR.toque){ if (d > 10) encerrar(false); return; }
+    if (d > 5) comecar(); else return;
+  }
+  if (ARR.g){ ARR.g.style.left = ev.clientX + "px"; ARR.g.style.top = ev.clientY + "px"; }
+  const alvo = alvoEm(ev.clientX, ev.clientY);
+  document.querySelectorAll(".alvo").forEach(x => x !== alvo && x.classList.remove("alvo"));
+  if (alvo){ alvo.classList.add("alvo"); ARR.alvo = alvo.dataset.dia; } else ARR.alvo = null;
+});
+document.addEventListener("pointerup", () => encerrar(true));
+document.addEventListener("pointercancel", () => encerrar(false));
+document.addEventListener("touchmove", ev => { if (ARR && ARR.iniciou) ev.preventDefault(); }, {passive:false});
+cal.addEventListener("contextmenu", ev => { if (ev.target.closest(".ev")) ev.preventDefault(); });
+cal.addEventListener("click", ev => {
+  if (ignorarClique) return;
+  const n = ev.target.closest("[data-novo]"); if (n){ abrirNova(n.dataset.novo); return; }
+  const b = ev.target.closest(".ev"); if (b && !ev.target.closest("[data-alca]")) abrir(b.dataset.id);
+});
+cal.addEventListener("dblclick", ev => { const d = ev.target.closest(".dia"); if (d && !ev.target.closest(".ev") && d.dataset.dia >= INI) abrirNova(d.dataset.dia); });
 
 function irHoje(suave){ const el = $("semana-" + semAtual()); if (el) el.scrollIntoView({block:"center", behavior: suave ? "smooth" : "auto"}); }
 $("ir-hoje").onclick = () => irHoje(true);
 
-// backup e GitHub
+// ---------- backup e GitHub ----------
 $("backup").onclick = () => { $("caixa").classList.toggle("on"); $("caixa-msg").textContent = ""; $("tok-msg").textContent = ""; };
 $("abrir-gh").onclick = () => { $("caixa").classList.add("on"); $("tok").focus(); };
 $("copiar").onclick = async () => {
-  const txt = JSON.stringify({versao:1, progresso:EST}, null, 1); $("caixa-txt").value = txt;
+  const txt = JSON.stringify({versao:2, ...ST}, null, 1); $("caixa-txt").value = txt;
   try{ await navigator.clipboard.writeText(txt); $("caixa-msg").textContent = "Backup copiado."; }
   catch(e){ $("caixa-txt").select(); $("caixa-msg").textContent = "Texto selecionado acima: copie com Ctrl+C."; }
 };
@@ -541,13 +750,16 @@ $("arquivo").onchange = ev => { const f = ev.target.files[0]; if (f) f.text().th
 $("colar").onclick = () => importar($("caixa-txt").value);
 function importar(txt){
   let j; try{ j = JSON.parse(txt); }catch(e){ $("caixa-msg").textContent = "Não consegui ler esse JSON."; return; }
-  const p = j.progresso || j.sessoes || j, ids = Object.keys(p).filter(id => POR_ID[id]);
-  if (!ids.length){ $("caixa-msg").textContent = "Nenhuma sessão reconhecida no backup."; return; }
-  const agora = Date.now();
-  ids.forEach(id => { EST[id] = {...limparEntrada(p[id] || {}), t: agora}; sujos.add(id); });
+  const grupos = j.sessoes || j.extras || j.config ? {sessoes:j.sessoes || {}, extras:j.extras || {}, config:j.config || {}} : {sessoes:j.progresso || j, extras:{}, config:{}};
+  const agora = Date.now(); let n = 0;
+  ["extras","sessoes","config"].forEach(g => Object.entries(grupos[g]).forEach(([id, x]) => {
+    const r = x && typeof x === "object" && LIMP[g](id, x); if (!r) return;
+    ST[g][id] = {...r, t: agora}; sujos.add(g + "/" + id); n++;
+  }));
+  if (!n){ $("caixa-msg").textContent = "Nada reconhecido no backup."; return; }
   gravarLocal(); tudo();
   if (token()) enviar(); else statusPronto();
-  $("caixa-msg").textContent = `${ids.length} sessões importadas.`;
+  $("caixa-msg").textContent = `${n} itens importados.`;
 }
 $("tok-salvar").onclick = async () => {
   const t = $("tok").value.trim();
@@ -566,7 +778,7 @@ $("tok-salvar").onclick = async () => {
 $("tok-sair").onclick = () => { try{ localStorage.removeItem(CHAVE_TOKEN); }catch(e){} $("tok-msg").textContent = "Desconectado neste aparelho."; statusPronto(); };
 
 // ---------- início ----------
-EST = lerLocal();
+ST = lerLocal();
 tudo();
 requestAnimationFrame(() => irHoje(false));
 statusPronto();

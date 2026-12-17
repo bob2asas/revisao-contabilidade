@@ -107,6 +107,7 @@ input[type=file]{display:none}
 .ev .tit{font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .ev .t2{display:flex; justify-content:space-between; gap:4px; font-size:11px; color:var(--tinta2); margin-top:2px; font-variant-numeric:tabular-nums}
 .ev .st{font-weight:700}
+.ev .emo{font-size:10px; margin-right:3px}
 .ev.completo .st{color:var(--tinta-bom)} .ev.parcial .st{color:var(--tinta-aviso)} .ev.nao .st{color:var(--tinta-critico)}
 .alca{position:absolute; top:0; right:0; bottom:0; width:12px; cursor:ew-resize; display:flex; align-items:center; justify-content:center; border-radius:0 6px 6px 0}
 .alca::after{content:""; width:3px; height:14px; border-left:1px solid var(--mudo); border-right:1px solid var(--mudo); opacity:.55}
@@ -219,10 +220,10 @@ input[type=file]{display:none}
   </div>
 </div>
 <div class="legenda">
-  <span><i style="background:var(--fundo-bom);border:1px solid var(--bom)"></i>Completo</span>
-  <span><i style="background:var(--fundo-aviso);border:1px solid var(--aviso)"></i>Parcial</span>
-  <span><i style="background:var(--fundo-critico);border:1px solid var(--critico)"></i>Não fiz</span>
-  <span><i style="background:var(--fundo-pend);border:1px solid var(--mudo)"></i>Pendente</span>
+  <span><i style="background:var(--fundo-bom);border:1px solid var(--bom)"></i>✅ Completo</span>
+  <span><i style="background:var(--fundo-aviso);border:1px solid var(--aviso)"></i>🟡 Parcial</span>
+  <span><i style="background:var(--fundo-critico);border:1px solid var(--critico)"></i>❌ Não fiz</span>
+  <span><i style="background:var(--fundo-pend);border:1px solid var(--mudo)"></i>⏳ Pendente</span>
   <span class="mes"><i style="background:var(--fer);border:1px solid var(--fer-tinta)"></i>Feriado ou data comemorativa</span>
   <span id="leg-meses" style="display:contents"></span>
 </div>
@@ -248,9 +249,9 @@ input[type=file]{display:none}
       </div>
       <div class="mini"><i id="p-mini"></i></div>
       <div class="botoes">
-        <button class="bs nao" data-st="nao">Não fiz</button>
-        <button class="bs parcial" data-st="parcial">Parcial</button>
-        <button class="bs completo" data-st="completo">Completo</button>
+        <button class="bs nao" data-st="nao">❌ Não fiz</button>
+        <button class="bs parcial" data-st="parcial">🟡 Parcial</button>
+        <button class="bs completo" data-st="completo">✅ Completo</button>
       </div>
       <div class="dois form on" style="display:grid">
         <label>Começa em<input type="date" id="p-data"></label>
@@ -289,7 +290,8 @@ input[type=file]{display:none}
 const DADOS = {"semanas": [{"n": 1, "ini": "2026-12-15", "fim": "2026-12-20", "datas": "15/12 a 20/12", "meta": "Escrever de memória a estrutura da DRE e as 3 seções da DFC.", "sessoes": [{"id": "S01", "aulas": [16], "titulo": "DFC: classificação", "foco": "Caixa e equivalentes; o que vai em FCO, FCI e FCF.", "meta": "12 a 15 questões", "min": 12, "max": 15, "bloco": "demo"}, {"id": "S02", "aulas": [14], "titulo": "DRE: estrutura", "foco": "Da receita bruta ao lucro bruto; deduções.", "meta": "10 a 12 questões", "min": 10, "max": 12, "bloco": "demo"}]}, {"n": 2, "ini": "2026-12-21", "fim": "2026-12-27", "datas": "21/12 a 27/12", "meta": "Montar a DVA de memória e saber a ordem de absorção de prejuízos.", "sessoes": [{"id": "S03", "aulas": [10], "titulo": "Provisões (CPC 25)", "foco": "Provisão × passivo contingente × ativo contingente.", "meta": "12 a 15 questões", "min": 12, "max": 15, "bloco": "pass"}, {"id": "S04", "aulas": [17], "titulo": "DVA: estrutura", "foco": "Geração e distribuição do valor adicionado.", "meta": "10 a 12 questões", "min": 10, "max": 12, "bloco": "demo"}, {"id": "S05", "aulas": [2], "titulo": "Partidas dobradas", "foco": "Débito e crédito; natureza das contas; balancete.", "meta": "12 a 15 questões", "min": 12, "max": 15, "bloco": "fund"}, {"id": "S06", "aulas": [15], "titulo": "DLPA, DMPL e DRA", "foco": "Estrutura da DLPA; absorção de prejuízos.", "meta": "10 a 12 questões", "min": 10, "max": 12, "bloco": "demo"}]}, {"n": 3, "ini": "2026-12-28", "fim": "2027-01-03", "datas": "28/12 a 03/01", "meta": "Calcular uma DRE completa até o lucro líquido.", "sessoes": [{"id": "S07", "aulas": [23], "titulo": "MEP: coligadas", "foco": "Influência significativa; lançamentos do MEP.", "meta": "10 a 12 questões", "min": 10, "max": 12, "bloco": "grupo"}, {"id": "S08", "aulas": [14], "titulo": "DRE: até o lucro líquido", "foco": "IR/CSLL e participações até o lucro líquido.", "meta": "6 a 8 de cálculo", "min": 6, "max": 8, "bloco": "demo"}, {"id": "S09", "aulas": [7], "titulo": "Impairment (CPC 01)", "foco": "Valor recuperável; perda e reversão.", "meta": "10 a 12 questões", "min": 10, "max": 12, "bloco": "ativo"}, {"id": "S10", "aulas": [18], "titulo": "CPC 00", "foco": "Características qualitativas; ativo e passivo.", "meta": "12 a 15 questões", "min": 12, "max": 15, "bloco": "cpc"}]}, {"n": 4, "ini": "2027-01-04", "fim": "2027-01-10", "datas": "04/01 a 10/01", "meta": "Montar o FCO pelo método indireto partindo do lucro líquido.", "sessoes": [{"id": "S11", "aulas": [16], "titulo": "DFC: método indireto", "foco": "FCO a partir do lucro líquido.", "meta": "5 a 7 de cálculo", "min": 5, "max": 7, "bloco": "demo"}, {"id": "S12", "aulas": [12], "titulo": "PL 1", "foco": "Capital social; reservas de capital; tesouraria.", "meta": "12 a 15 questões", "min": 12, "max": 15, "bloco": "pass"}, {"id": "S13", "aulas": [20], "titulo": "CPC 28", "foco": "PPI ao custo ou valor justo; transferências.", "meta": "10 a 12 questões", "min": 10, "max": 12, "bloco": "cpc"}, {"id": "S14", "aulas": [19], "titulo": "CPC 26", "foco": "Conjunto completo das DCs; circulante.", "meta": "12 a 15 questões", "min": 12, "max": 15, "bloco": "demo"}]}, {"n": 5, "ini": "2027-01-11", "fim": "2027-01-17", "datas": "11/01 a 17/01", "meta": "Calcular a distribuição da DVA e fazer o total fechar.", "sessoes": [{"id": "S15", "aulas": [26], "titulo": "Tributos sobre o lucro", "foco": "Diferenças temporárias; IR diferido.", "meta": "8 a 10 questões", "min": 8, "max": 10, "bloco": "grupo"}, {"id": "S16", "aulas": [17], "titulo": "DVA: cálculo", "foco": "Distribuição: pessoal, impostos, terceiros, próprios.", "meta": "5 a 7 de cálculo", "min": 5, "max": 7, "bloco": "demo"}, {"id": "S17", "aulas": [4], "titulo": "Balanço Patrimonial", "foco": "Grupos do Balanço; PECLD.", "meta": "12 a 15 questões", "min": 12, "max": 15, "bloco": "fund"}, {"id": "S18", "aulas": [11], "titulo": "Operações diversas", "foco": "Duplicatas descontadas; debêntures; JSCP.", "meta": "10 a 12 questões", "min": 10, "max": 12, "bloco": "pass"}]}, {"n": 6, "ini": "2027-01-18", "fim": "2027-01-24", "datas": "18/01 a 24/01", "meta": "Seguir o lucro da DRE até a DLPA e a DMPL na mesma questão.", "sessoes": [{"id": "S19", "aulas": [14, 15], "titulo": "DRE → DLPA → DMPL", "foco": "Lucro da DRE indo para DLPA e DMPL.", "meta": "4 a 6 questões longas", "min": 4, "max": 6, "bloco": "demo"}, {"id": "S20", "aulas": [8], "titulo": "Intangível", "foco": "Reconhecimento; pesquisa × desenvolvimento.", "meta": "10 a 12 questões", "min": 10, "max": 12, "bloco": "ativo"}, {"id": "S21", "aulas": [27], "titulo": "Receita (CPC 47)", "foco": "As 5 etapas da receita.", "meta": "10 a 12 questões", "min": 10, "max": 12, "bloco": "grupo"}, {"id": "S22", "aulas": [16], "titulo": "DFC: questões completas", "foco": "Questões completas, métodos direto e indireto.", "meta": "5 a 7 de cálculo", "min": 5, "max": 7, "bloco": "demo"}]}, {"n": 7, "ini": "2027-01-25", "fim": "2027-01-31", "datas": "25/01 a 31/01", "meta": "Resolver DFC e DVA da mesma empresa na mesma sessão.", "sessoes": [{"id": "S23", "aulas": [0, 1], "titulo": "Conceitos e situação líquida", "foco": "Equação patrimonial; situação líquida; fatos.", "meta": "12 a 15 questões", "min": 12, "max": 15, "bloco": "fund"}, {"id": "S24", "aulas": [13], "titulo": "PL 2", "foco": "Destinação do lucro; reservas; dividendos.", "meta": "12 a 15 questões", "min": 12, "max": 15, "bloco": "pass"}, {"id": "S25", "aulas": [22], "titulo": "Arrendamentos", "foco": "Direito de uso e passivo de arrendamento.", "meta": "10 a 12 questões", "min": 10, "max": 12, "bloco": "cpc"}, {"id": "S26", "aulas": [17, 16], "titulo": "DVA + DFC juntas", "foco": "Mesma empresa nas duas demonstrações.", "meta": "4 a 6 de cálculo", "min": 4, "max": 6, "bloco": "demo"}]}, {"n": 8, "ini": "2027-02-01", "fim": "2027-02-07", "datas": "01/02 a 07/02", "meta": "Acertar 70% ou mais no rodízio das demonstrações.", "sessoes": [{"id": "S27", "aulas": [3], "titulo": "Competência e caixa", "foco": "Competência × caixa; adiantamentos; descontos.", "meta": "12 a 15 questões", "min": 12, "max": 15, "bloco": "fund"}, {"id": "S28", "aulas": [24, 25], "titulo": "Consolidação e combinação de negócios", "foco": "Controle; eliminações; goodwill; compra vantajosa.", "meta": "10 a 12 questões", "min": 10, "max": 12, "bloco": "grupo"}, {"id": "S29", "aulas": [5, 6], "titulo": "Estoques e imobilizado", "foco": "CMV; PEPS × média; depreciação; baixa.", "meta": "10 a 12 questões", "min": 10, "max": 12, "bloco": "ativo"}, {"id": "S30", "aulas": [14, 15, 16, 17, 19], "titulo": "Rodízio das demonstrações", "foco": "Questões misturadas de todas as demonstrações.", "meta": "12 a 14 questões", "min": 12, "max": 14, "bloco": "demo"}]}, {"n": 9, "ini": "2027-02-08", "fim": "2027-02-10", "datas": "08/02 a 10/02", "meta": "Simulado final com tempo controlado.", "sessoes": [{"id": "S31", "aulas": [21, 9], "titulo": "CPC 31 + Passivo e AVP", "foco": "Mantido para venda; passivo circulante × não circulante; AVP.", "meta": "12 a 15 questões", "min": 12, "max": 15, "bloco": "pass"}, {"id": "S32", "aulas": [], "titulo": "Misto geral + caderno de erros", "foco": "Questões sorteadas de qualquer aula.", "meta": "15 questões + caderno", "min": 15, "max": 15, "bloco": "mix"}, {"id": "S33", "aulas": [], "titulo": "Simulado final", "foco": "20 questões em 45 min.", "meta": "20 questões cronometradas", "min": 20, "max": 20, "bloco": "mix"}]}], "aulas": {"0": "Conceitos básicos", "1": "Situação líquida e equação fundamental", "2": "Plano de contas e partidas dobradas", "3": "Regime de competência e caixa", "4": "Balanço Patrimonial", "5": "Estoques (CPC 16)", "6": "Ativo imobilizado", "7": "Impairment (CPC 01)", "8": "Intangível (CPC 04)", "9": "Passivo e AVP", "10": "Provisões (CPC 25)", "11": "Operações diversas", "12": "Patrimônio Líquido 1", "13": "Patrimônio Líquido 2", "14": "DRE", "15": "DLPA, DMPL e DRA", "16": "DFC (CPC 03)", "17": "DVA (CPC 09)", "18": "CPC 00 Estrutura conceitual", "19": "CPC 26 Apresentação das DCs", "20": "CPC 28 Propriedade p/ investimento", "21": "CPC 31 Mantido para venda", "22": "CPC 06 Arrendamentos", "23": "CPC 18 Coligadas (MEP)", "24": "CPC 36 Consolidação", "25": "CPC 15 Combinação de negócios", "26": "CPC 32 Tributos sobre o lucro", "27": "CPC 47 Receita de contrato"}, "blocos": {"demo": "Demonstrações (Aulas 14 a 17 e 19)", "fund": "Fundamentos (Aulas 00 a 04)", "ativo": "Ativo (Aulas 05 a 08)", "pass": "Passivo e PL (Aulas 09 a 13)", "cpc": "CPCs (Aulas 18, 20 a 22)", "grupo": "Avançada (Aulas 23 a 27)"}};
 const CHAVE = "revisao-contabilidade:v2", CHAVE_V1 = "revisao-contabilidade:v1";
 const ROTULO = {completo:"Completo", parcial:"Parcial", nao:"Não fiz"};
-const ABREV = {completo:"✓", parcial:"parcial", nao:"não fiz"};
+const EMO = {completo:"✅", parcial:"🟡", nao:"❌"};
+const ABREV = {completo:"✅ feito", parcial:"🟡 parcial", nao:"❌ não fiz"};
 const BLOCOS = ["demo","fund","ativo","pass","cpc","grupo","mix","extra"];
 const MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
 const MESES_L = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
@@ -363,11 +365,11 @@ function evHTML(s, k){
   const alca = ultimo ? `<span class="alca" data-alca="1" title="Arraste para mudar a duração"></span>` : "";
   if (k !== ini && !primeiro){
     return `<button class="ev cont ${st}" style="--c:var(--b-${s.bloco})" data-id="${s.id}" data-k="${k}" title="${esc(s.titulo)} (continuação)">
-      <span class="t1"><span class="id">↳ ${rot(s.id)}</span></span>${alca}</button>`;
+      <span class="t1"><span class="id">${EMO[st] ? `<span class="emo">${EMO[st]}</span>` : ""}↳ ${rot(s.id)}</span></span>${alca}</button>`;
   }
   const extraDur = dur > 1 ? ` · ${dur} dias` : "";
   return `<button class="ev ${st}${k !== ini ? " cont" : ""}" style="--c:var(--b-${s.bloco})" data-id="${s.id}" data-k="${k}" title="${esc(s.titulo)}">
-    <span class="t1"><span class="id">${k !== ini ? "↳ " : ""}${rot(s.id)}</span><span class="tit">${esc(s.titulo)}</span></span>
+    <span class="t1"><span class="id">${EMO[st] ? `<span class="emo">${EMO[st]}</span>` : ""}${k !== ini ? "↳ " : ""}${rot(s.id)}</span><span class="tit">${esc(s.titulo)}</span></span>
     <span class="t2"><span>${f === "" ? "0" : f}/${meta}${extraDur}</span><span class="st">${ABREV[st] || ""}</span></span>${alca}</button>`;
 }
 function desenhar(){
@@ -421,10 +423,10 @@ function resumo(){
   $("pct-geral").textContent = (TODAS.length ? Math.round(c.completo/TODAS.length*100) : 0) + "%";
   $("barra-geral").innerHTML = cores(TODAS);
   $("pills").innerHTML = [
-    `<span class="pill bom"><b>${c.completo}</b> completas</span>`,
-    `<span class="pill aviso"><b>${c.parcial}</b> parciais</span>`,
-    `<span class="pill critico"><b>${c.nao}</b> não feitas</span>`,
-    `<span class="pill"><b>${pend}</b> pendentes de ${TODAS.length}</span>`,
+    `<span class="pill bom">✅ <b>${c.completo}</b> completas</span>`,
+    `<span class="pill aviso">🟡 <b>${c.parcial}</b> parciais</span>`,
+    `<span class="pill critico">❌ <b>${c.nao}</b> não feitas</span>`,
+    `<span class="pill">⏳ <b>${pend}</b> pendentes de ${TODAS.length}</span>`,
     `<span class="pill"><b>${feitas}</b>/${metaMin} questões</span>`,
     `<span class="pill ${cl(pa)}">Acerto geral <b>${pa===null?"—":pa+"%"}</b></span>`,
     `<span class="pill ${cl(pd)}">Acerto em demonstrações <b>${pd===null?"—":pd+"%"}</b></span>`,
@@ -482,7 +484,7 @@ function preencher(inputs){
   $("p-mini").style.width = Math.min(100, (+f || 0) / s.min * 100) + "%";
   document.querySelectorAll("#painel [data-st]").forEach(b => b.classList.toggle("on", b.dataset.st === st));
   const fz = FERIADOS[diaDe(id)];
-  $("p-nota").textContent = (fz ? `Começa em: ${fz}. ` : "") + (durDe(id) > 1 ? `Vai até ${fimDe(id).split("-").reverse().join("/")}. ` : "") + (e.data ? `${ROTULO[st] ? ROTULO[st] + " · " : ""}registrado em ${e.data}` : "");
+  $("p-nota").textContent = (fz ? `Começa em: ${fz}. ` : "") + (durDe(id) > 1 ? `Vai até ${fimDe(id).split("-").reverse().join("/")}. ` : "") + (e.data ? `${ROTULO[st] ? EMO[st] + " " + ROTULO[st] + " · " : ""}registrado em ${e.data}` : "");
 }
 
 // ---------- persistência: GitHub (progresso.json no ramo "dados") ----------

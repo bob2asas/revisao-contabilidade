@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Revisão de Contabilidade</title>
+<title>Estudos: Contabilidade e TI</title>
 <style>
 :root{
   color-scheme: light;
@@ -17,7 +17,7 @@
   --m12:#f1effa; --m1:#eaf5f4; --m2:#f9edf1; --m3:#eaf1fb; --m4:#eef5e6; --m5:#f6eee6;
   --m12-t:#5b4a9e; --m1-t:#1f6b66; --m2-t:#9c3b5c; --m3-t:#2f5f9e; --m4-t:#4f7a1f; --m5-t:#8a5a2b;
   --fer:#fff1bf; --fer-tinta:#7a5a00;
-  --b-demo:#b86e00; --b-fund:#1f5f73; --b-ativo:#2f7d4f; --b-pass:#6a4c93; --b-cpc:#3d5a9e; --b-grupo:#a23b5a; --b-mix:#6b6f76; --b-extra:#0f7b8a;
+  --b-demo:#b86e00; --b-fund:#1f5f73; --b-ativo:#2f7d4f; --b-pass:#6a4c93; --b-cpc:#3d5a9e; --b-grupo:#a23b5a; --b-mix:#6b6f76; --b-extra:#0f7b8a; --b-ti:#0369a1; --fundo-ti:#e2f0fa;
 }
 @media (prefers-color-scheme: dark){ :root{
   color-scheme: dark;
@@ -29,7 +29,7 @@
   --m12:#1c1a26; --m1:#152221; --m2:#261920; --m3:#161d28; --m4:#1a2214; --m5:#241c15;
   --m12-t:#a99be6; --m1-t:#6cc5bd; --m2-t:#e08aa8; --m3-t:#86aee6; --m4-t:#a3cf73; --m5-t:#d9a877;
   --fer:#3a3110; --fer-tinta:#f2cf5b;
-  --b-demo:#e0952a; --b-fund:#4fa3bd; --b-ativo:#4fb377; --b-pass:#a084cc; --b-cpc:#7d9ae0; --b-grupo:#d9708f; --b-mix:#9a9ea6; --b-extra:#3fb7c6;
+  --b-demo:#e0952a; --b-fund:#4fa3bd; --b-ativo:#4fb377; --b-pass:#a084cc; --b-cpc:#7d9ae0; --b-grupo:#d9708f; --b-mix:#9a9ea6; --b-extra:#3fb7c6; --b-ti:#4fb0e6; --fundo-ti:#10263a;
 }}
 *{box-sizing:border-box; min-width:0}
 body{margin:0; background:var(--plano); color:var(--tinta); overflow-x:clip;
@@ -102,6 +102,7 @@ input[type=file]{display:none}
 .mais:hover{background:var(--superficie)}
 .dia:hover .mais{display:flex}
 .ev{all:unset; box-sizing:border-box; cursor:grab; display:block; width:100%; border-radius:6px; padding:4px 14px 5px 6px; border-left:4px solid var(--c); background:var(--fundo-pend); font-size:12px; line-height:1.25; position:relative; touch-action:manipulation; -webkit-touch-callout:none}
+.ev.ti{background:var(--fundo-ti)}
 .ev.completo{background:var(--fundo-bom)} .ev.parcial{background:var(--fundo-aviso)} .ev.nao{background:var(--fundo-critico)}
 .ev.cont{border-left-style:dashed; opacity:.78; padding-top:3px; padding-bottom:3px}
 .ev .t1{display:flex; gap:4px; align-items:baseline}
@@ -184,7 +185,7 @@ input[type=file]{display:none}
 <body>
 <div class="wrap">
 <header>
-  <p class="marca">Contabilidade <span>· revisão por questões</span></p>
+  <p class="marca">Contabilidade + TI <span>· plano de estudos</span></p>
   <div class="acoes">
     <span class="sync" id="sync"><i></i><span id="sync-txt">Conectando…</span></span>
     <button class="btn" id="ir-hoje">Hoje</button>
@@ -209,12 +210,12 @@ input[type=file]{display:none}
 </div>
 
 <section class="resumo">
-  <div class="grande"><b id="pct-geral">0%</b><span>sessões com meta batida</span></div>
+  <div class="grande"><b id="pct-geral">0%</b><span>sessões de contabilidade com meta batida</span></div>
   <div class="meio"><div class="barra" id="barra-geral"></div><div class="info" id="pills"></div></div>
 </section>
 
 <div class="cab">
-  <h1>Calendário de revisões</h1>
+  <h1>Calendário de estudos</h1>
   <div class="ferr">
     <label>Plano até <input type="date" id="fim-plano"></label>
     <button class="btn" id="mais-semana">+ 1 semana</button>
@@ -226,6 +227,7 @@ input[type=file]{display:none}
   <span><i style="background:var(--fundo-aviso);border:1px solid var(--aviso)"></i>🟡 Parcial</span>
   <span><i style="background:var(--fundo-critico);border:1px solid var(--critico)"></i>❌ Não fiz</span>
   <span><i style="background:var(--fundo-pend);border:1px solid var(--mudo)"></i>⏳ Pendente</span>
+  <span><i style="background:var(--fundo-ti);border:1px solid var(--b-ti)"></i>💻 TI</span>
   <span class="mes"><i style="background:var(--fer);border:1px solid var(--fer-tinta)"></i>Feriado ou data comemorativa</span>
   <span id="leg-meses" style="display:contents"></span>
 </div>
@@ -278,7 +280,7 @@ input[type=file]{display:none}
         <label>Bloco<select id="n-bloco">
           <option value="demo">Demonstrações</option><option value="fund">Fundamentos</option><option value="ativo">Ativo</option>
           <option value="pass">Passivo e PL</option><option value="cpc">CPCs</option><option value="grupo">Avançada</option>
-          <option value="extra" selected>Outro</option></select></label>
+          <option value="ti">TI</option><option value="extra" selected>Outro</option></select></label>
       </div>
       <div class="msg" id="n-msg"></div>
       <button class="btn forte" type="submit">Criar sessão</button>
@@ -294,7 +296,7 @@ const CHAVE = "revisao-contabilidade:v2", CHAVE_V1 = "revisao-contabilidade:v1";
 const ROTULO = {completo:"Completo", parcial:"Parcial", nao:"Não fiz"};
 const EMO = {completo:"✅", parcial:"🟡", nao:"❌"};
 const ABREV = {completo:"✅ feito", parcial:"🟡 parcial", nao:"❌ não fiz"};
-const BLOCOS = ["demo","fund","ativo","pass","cpc","grupo","mix","extra"];
+const BLOCOS = ["demo","fund","ativo","pass","cpc","grupo","mix","extra","ti"];
 const MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
 const MESES_L = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
 const COR_MES = m => ["m1","m2","m3","m4","m5","m12"][(m) % 6]; // 0=jan
@@ -329,13 +331,34 @@ SEMANAS.forEach(w => {
   w.sessoes.forEach((s, k) => { BASE[s.id] = {...s, semana:w.n, padrao: chave(soma(seg, padrao[k])), base:true}; });
 });
 
+const TI = [
+  ["T01","2026-12-18",[38],"Terminar Aula 38 · EFD","Você já fez metade: termine a aula (deve levar menos de 1h).","3º",true],
+  ["T02","2026-12-20",[34],"Aula 34 · ISO 27001","Segurança da informação, SGSI, classificação e controle de acesso.","1º",true],
+  ["T03","2026-12-27",[35],"Aula 35 · ISO 27002","Controles de segurança: o tema que mais se repete nos editais.","1º",true],
+  ["T04","2027-01-03",[40],"Aula 40 · Metodologias ágeis","Manifesto ágil, princípios; item direto na BA e no MT.","2º",true],
+  ["T05","2027-01-06",[41],"Aula 41 · Scrum","Papéis, eventos e artefatos; conteúdo curto e de retorno rápido.","2º",true],
+  ["T06","2027-01-08",[37],"Aula 37 · NF-e","O assunto mais próprio da área fiscal.","3º",true],
+  ["T07","2027-01-10",[36],"Aula 36 · Computação em nuvem","Modelos de serviço e implantação; nuvem para Big Data (Receita).","4º",true],
+  ["T08","2027-01-13",[48],"Aula 48 · Web Services","APIs REST, SOAP; fecha lacunas do MT.","5º",true],
+  ["T09","2027-01-15",[47],"Aula 47 · Arquitetura web","Microsserviços e arquitetura web. Com ela, fecha até o 5º item.","5º",true],
+  ["T10","2027-01-17",[],"Revisão de TI","Folga ou questões das Aulas 34 a 48. Sem aula nova.","—",false],
+  ["T11","2027-01-20",[23],"Aula 23 · Linguagem R","Está na Receita; sua base em Python ajuda.","6º",false],
+  ["T12","2027-01-22",[39],"Aula 39 · Metodologias","Ciclos de vida e metodologias de desenvolvimento.","7º",false],
+  ["T13","2027-01-24",[26],"Aula 26 · PMBOK","Pedido na BA 2022 (lá era o PMBOK 6; a aula é do 7).","7º",false],
+  ["T14","2027-01-27",[24],"Aula 24 · BPM","Gestão de processos (Administração na Receita). Prioridade 3.","8º",false],
+  ["T15","2027-01-29",[25],"Aula 25 · BPMN","Notação BPMN. Prioridade 3: só se estiver em dia.","8º",false],
+  ["T16","2027-01-31",[],"Revisão de TI","Folga ou questões das aulas de TI do mês.","—",false],
+  ["T17","2027-02-03",[28],"Aula 28 · ITIL","Prioridade 3: só se sobrar tempo.","9º",false],
+  ["T18","2027-02-05",[32],"Aula 32 · OWASP","Prioridade 3: só se sobrar tempo.","9º",false],
+];
+
 // ---------- estado ----------
 let ST = {sessoes:{}, extras:{}, config:{}};   // cada entrada tem t (hora da última mudança)
 let ABERTO = null, sujos = new Set();
 const est = id => ST.sessoes[id] || {};
 const fimPlano = () => (ST.config.fim && dataOk(ST.config.fim.v)) ? ST.config.fim.v : FIM_PADRAO;
 function defs(){
-  const l = Object.values(BASE);
+  const l = Object.values(BASE).concat(TI.map(([id, dia, aulas, titulo, foco, prio, ate5]) => ({id, padrao:dia, aulas, titulo, foco, prio, ate5, min:1, max:1, bloco:"ti", ti:true})));
   Object.entries(ST.extras).forEach(([id, x]) => { if (!x.apagado) l.push({id, titulo:x.titulo, foco:x.foco || "", aulasTxt:x.aulas || "", min:x.min, max:x.max, bloco:x.bloco, padrao:x.padrao, extra:true}); });
   return l;
 }
@@ -367,13 +390,14 @@ function evHTML(s, k){
   const ultimo = k === fim;
   const alca = ultimo ? `<span class="alca" data-alca="1" title="Arraste para mudar a duração"></span>` : "";
   if (k !== ini && !primeiro){
-    return `<button class="ev cont ${st}" style="--c:var(--b-${s.bloco})" data-id="${s.id}" data-k="${k}" title="${esc(s.titulo)} (continuação)">
+    return `<button class="ev cont ${s.ti ? "ti " : ""}${st}" style="--c:var(--b-${s.bloco})" data-id="${s.id}" data-k="${k}" title="${esc(s.titulo)} (continuação)">
       <span class="t1"><span class="id">${EMO[st] ? `<span class="emo">${EMO[st]}</span>` : ""}↳ ${rot(s.id)}</span></span>${alca}</button>`;
   }
   const extraDur = dur > 1 ? ` · ${dur} dias` : "";
-  return `<button class="ev ${st}${k !== ini ? " cont" : ""}" style="--c:var(--b-${s.bloco})" data-id="${s.id}" data-k="${k}" title="${esc(s.titulo)}">
+  const linha2 = s.ti ? `💻 TI${s.aulas.length ? "" : " · revisão"}${extraDur}` : `${f === "" ? "0" : f}/${meta}${extraDur}`;
+  return `<button class="ev ${s.ti ? "ti " : ""}${st}${k !== ini ? " cont" : ""}" style="--c:var(--b-${s.bloco})" data-id="${s.id}" data-k="${k}" title="${esc(s.titulo)}">
     <span class="t1"><span class="id">${EMO[st] ? `<span class="emo">${EMO[st]}</span>` : ""}${k !== ini ? "↳ " : ""}${rot(s.id)}</span><span class="tit">${esc(s.titulo)}</span></span>
-    <span class="t2"><span>${f === "" ? "0" : f}/${meta}${extraDur}</span><span class="st">${ABREV[st] || ""}</span></span>${alca}</button>`;
+    <span class="t2"><span>${linha2}</span><span class="st">${ABREV[st] || ""}</span></span>${alca}</button>`;
 }
 function desenhar(){
   const fp = fimPlano();
@@ -415,23 +439,27 @@ function desenhar(){
 
 function resumo(){
   let feitas=0, acertos=0, comA=0, metaMin=0, dF=0, dA=0; const c = {completo:0, parcial:0, nao:0};
-  TODAS.forEach(s => {
+  const CONT = TODAS.filter(s => !s.ti), TIS = TODAS.filter(s => s.ti && s.aulas.length);
+  CONT.forEach(s => {
     const e = est(s.id); metaMin += s.min; if (c[e.status] !== undefined) c[e.status]++;
     const f = +e.feitas || 0; feitas += f;
     if (limpo(e.acertos) !== "" && f > 0){ acertos += +e.acertos; comA += f; if (s.bloco === "demo"){ dA += +e.acertos; dF += f; } }
   });
-  const atras = TODAS.filter(s => fimDe(s.id) < HOJE && !est(s.id).status).length;
-  const pend = TODAS.length - c.completo - c.parcial - c.nao;
+  const atras = TODAS.filter(s => fimDe(s.id) < HOJE && !est(s.id).status && !(s.ti && !s.aulas.length)).length;
+  const pend = CONT.length - c.completo - c.parcial - c.nao;
+  const tiOk = TIS.filter(s => est(s.id).status === "completo").length, ate5 = TIS.filter(s => s.ate5), ate5Ok = ate5.filter(s => est(s.id).status === "completo").length;
   const dias = Math.max(0, difDias(HOJE, fimPlano()));
   const pa = comA ? Math.round(acertos/comA*100) : null, pd = dF ? Math.round(dA/dF*100) : null;
   const cl = p => p === null ? "" : p < 60 ? "critico" : p < 75 ? "aviso" : "bom";
-  $("pct-geral").textContent = (TODAS.length ? Math.round(c.completo/TODAS.length*100) : 0) + "%";
-  $("barra-geral").innerHTML = cores(TODAS);
+  $("pct-geral").textContent = (CONT.length ? Math.round(c.completo/CONT.length*100) : 0) + "%";
+  $("barra-geral").innerHTML = cores(CONT);
   $("pills").innerHTML = [
     `<span class="pill bom">✅ <b>${c.completo}</b> completas</span>`,
     `<span class="pill aviso">🟡 <b>${c.parcial}</b> parciais</span>`,
     `<span class="pill critico">❌ <b>${c.nao}</b> não feitas</span>`,
-    `<span class="pill">⏳ <b>${pend}</b> pendentes de ${TODAS.length}</span>`,
+    `<span class="pill">⏳ <b>${pend}</b> pendentes de ${CONT.length}</span>`,
+    `<span class="pill ${ate5Ok === ate5.length ? "bom" : ""}">💻 TI até o 5º item <b>${ate5Ok}/${ate5.length}</b></span>`,
+    `<span class="pill">💻 TI total <b>${tiOk}/${TIS.length}</b> aulas</span>`,
     `<span class="pill"><b>${feitas}</b>/${metaMin} questões</span>`,
     `<span class="pill ${cl(pa)}">Acerto geral <b>${pa===null?"—":pa+"%"}</b></span>`,
     `<span class="pill ${cl(pd)}">Acerto em demonstrações <b>${pd===null?"—":pd+"%"}</b></span>`,
@@ -450,14 +478,15 @@ function abrir(id){
   ABERTO = id; const s = POR_ID[id];
   $("modo-sessao").classList.remove("off"); $("form-nova").classList.remove("on");
   $("p-id").textContent = rot(id);
-  $("p-aulas").innerHTML = s.extra ? (s.aulasTxt ? `<span class="aula">${esc(s.aulasTxt)}</span>` : "")
+  $("p-aulas").innerHTML = s.ti ? s.aulas.map(x => `<span class="aula">TI · Aula ${x}</span>`).join(" ") : s.extra ? (s.aulasTxt ? `<span class="aula">${esc(s.aulasTxt)}</span>` : "")
     : s.aulas.length === 0 ? `<span class="aula">Todas as aulas</span>`
     : s.aulas.length > 3 ? `<span class="aula">Aulas 14 a 17 + 19</span>`
     : s.aulas.map(x => `<span class="aula">Aula ${String(x).padStart(2,"0")}</span>`).join(" ");
   $("p-tit").textContent = s.titulo; $("p-foco").textContent = s.foco;
-  $("p-meta").textContent = (s.min === s.max ? s.min : `${s.min} a ${s.max}`) + " questões";
+  $("p-meta").textContent = s.ti ? (s.aulas.length ? "1 aula · 1h30 a 2h" : "revisão ou folga") : (s.min === s.max ? s.min : `${s.min} a ${s.max}`) + " questões";
+  document.querySelectorAll("#modo-sessao .campos, #modo-sessao .mini").forEach(x => x.style.display = s.ti ? "none" : "");
   const w = s.base ? SEMANAS[s.semana - 1] : null;
-  $("p-semana").textContent = w ? `Semana ${w.n} · ${w.datas}` : "Sessão criada por você";
+  $("p-semana").textContent = s.ti ? `💻 TI · prioridade ${s.prio}` : w ? `Semana ${w.n} · ${w.datas}` : "Sessão criada por você";
   $("p-sem").textContent = w ? "Meta da semana: " + w.meta : "";
   $("p-sem").style.display = w ? "" : "none";
   $("p-excluir").style.display = s.extra ? "" : "none";
@@ -518,7 +547,7 @@ function limparExtra(x){
     min, max: Math.max(min, inteiro(x.max, 1, 200)), bloco: BLOCOS.includes(x.bloco) ? x.bloco : "extra", padrao:x.padrao, t: typeof x.t === "number" ? x.t : 0};
 }
 function limparConfig(nome, x){ if (nome === "fim" && x && dataOk(x.v) && x.v >= INI) return {v:x.v, t: typeof x.t === "number" ? x.t : 0}; return null; }
-const LIMP = {sessoes:(id,x) => /^S\d\d$|^X[a-z0-9]+$/.test(id) ? limparSessao(x) : null, extras:(id,x) => /^X[a-z0-9]+$/.test(id) ? limparExtra(x) : null, config:limparConfig};
+const LIMP = {sessoes:(id,x) => /^S\d\d$|^T\d\d$|^X[a-z0-9]+$/.test(id) ? limparSessao(x) : null, extras:(id,x) => /^X[a-z0-9]+$/.test(id) ? limparExtra(x) : null, config:limparConfig};
 
 function lerLocal(){
   try{ sujos = new Set(JSON.parse(localStorage.getItem(CHAVE + ":sujos")) || []); }catch(e){ sujos = new Set(); }

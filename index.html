@@ -307,7 +307,7 @@ const FERIADOS = {
   "2027-03-26":"Sexta-feira Santa", "2027-03-28":"Páscoa", "2027-04-21":"Tiradentes",
   "2027-04-23":"São Jorge (RJ)", "2027-05-01":"Dia do Trabalho", "2027-05-27":"Corpus Christi"
 };
-const INI = "2026-12-15", FIM_PADRAO = "2027-02-10";
+const INI = "2026-12-15", FIM_PADRAO = "2027-03-01";
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const chave = dt => `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;
@@ -327,29 +327,33 @@ const SEG0 = soma(deChave(INI), -((deChave(INI).getDay() + 6) % 7)); // segunda 
 const BASE = {};
 SEMANAS.forEach(w => {
   const seg = soma(SEG0, (w.n - 1) * 7);
-  const padrao = w.n === 1 ? [3,5] : w.n === 9 ? [0,1,2] : (w.n === 2 || w.n === 3) ? [0,1,2,5] : [0,1,3,5];
-  w.sessoes.forEach((s, k) => { BASE[s.id] = {...s, semana:w.n, padrao: chave(soma(seg, padrao[k])), base:true}; });
+  const PADRAO = {"S01": "2026-12-17", "S02": "2026-12-19", "S03": "2026-12-21", "S04": "2026-12-23", "S05": "2026-12-26", "S06": "2026-12-28", "S07": "2026-12-30", "S08": "2027-01-04", "S09": "2027-01-06", "S10": "2027-01-07", "S11": "2027-01-09", "S12": "2027-01-11", "S13": "2027-01-13", "S14": "2027-01-16", "S15": "2027-01-18", "S16": "2027-01-20", "S17": "2027-01-23", "S18": "2027-01-25", "S19": "2027-01-27", "S20": "2027-01-30", "S21": "2027-02-01", "S22": "2027-02-03", "S23": "2027-02-06", "S24": "2027-02-10", "S25": "2027-02-11", "S26": "2027-02-13", "S27": "2027-02-15", "S28": "2027-02-17", "S29": "2027-02-20", "S30": "2027-02-22", "S31": "2027-02-24", "S32": "2027-02-27", "S33": "2027-03-01"};
+  w.sessoes.forEach(s => { BASE[s.id] = {...s, semana:w.n, padrao: PADRAO[s.id], base:true}; });
 });
 
 const TI = [
-  ["T01","2026-12-18",[34],"Terminar Aula 34 · ISO 27001","Você já fez metade: termine a aula (deve levar menos de 1h).","1º",true],
-  ["T02","2026-12-20",[35],"Aula 35 · ISO 27002","Controles de segurança: o tema que mais se repete nos editais.","1º",true],
-  ["T03","2026-12-27",[40],"Aula 40 · Metodologias ágeis","Manifesto ágil, princípios; item direto na BA e no MT.","2º",true],
-  ["T04","2027-01-03",[41],"Aula 41 · Scrum","Papéis, eventos e artefatos; conteúdo curto e de retorno rápido.","2º",true],
-  ["T05","2027-01-06",[37],"Aula 37 · NF-e","O assunto mais próprio da área fiscal.","3º",true],
-  ["T06","2027-01-08",[38],"Aula 38 · EFD","Escrituração Fiscal Digital; fecha o bloco fiscal com a NF-e.","3º",true],
-  ["T07","2027-01-10",[36],"Aula 36 · Computação em nuvem","Modelos de serviço e implantação; nuvem para Big Data (Receita).","4º",true],
-  ["T08","2027-01-13",[48],"Aula 48 · Web Services","APIs REST, SOAP; fecha lacunas do MT.","5º",true],
-  ["T09","2027-01-15",[47],"Aula 47 · Arquitetura web","Microsserviços e arquitetura web. Com ela, fecha até o 5º item.","5º",true],
-  ["T10","2027-01-17",[],"Revisão de TI","Folga ou questões das Aulas 34 a 48. Sem aula nova.","—",false],
-  ["T11","2027-01-20",[23],"Aula 23 · Linguagem R","Está na Receita; sua base em Python ajuda.","6º",false],
-  ["T12","2027-01-22",[39],"Aula 39 · Metodologias","Ciclos de vida e metodologias de desenvolvimento.","7º",false],
-  ["T13","2027-01-24",[26],"Aula 26 · PMBOK","Pedido na BA 2022 (lá era o PMBOK 6; a aula é do 7).","7º",false],
-  ["T14","2027-01-27",[24],"Aula 24 · BPM","Gestão de processos (Administração na Receita). Prioridade 3.","8º",false],
-  ["T15","2027-01-29",[25],"Aula 25 · BPMN","Notação BPMN. Prioridade 3: só se estiver em dia.","8º",false],
-  ["T16","2027-01-31",[],"Revisão de TI","Folga ou questões das aulas de TI do mês.","—",false],
-  ["T17","2027-02-03",[28],"Aula 28 · ITIL","Prioridade 3: só se sobrar tempo.","9º",false],
-  ["T18","2027-02-05",[32],"Aula 32 · OWASP","Prioridade 3: só se sobrar tempo.","9º",false],
+  ["T01", "2026-12-18", [34], "Terminar Aula 34 · ISO 27001", "Você já fez metade: termine a aula (deve levar menos de 1h).", "1º", true],
+  ["T02", "2026-12-18", [35], "Aula 35 · ISO 27002", "Controles de segurança: o tema que mais se repete nos editais.", "1º", true],
+  ["T03", "2026-12-20", [40], "Aula 40 · Metodologias ágeis", "Manifesto ágil, princípios; item direto na BA e no MT.", "2º", true],
+  ["T04", "2026-12-22", [41], "Aula 41 · Scrum", "Papéis, eventos e artefatos; conteúdo curto e de retorno rápido.", "2º", true],
+  ["T05", "2026-12-27", [37], "Aula 37 · NF-e", "O assunto mais próprio da área fiscal.", "3º", true],
+  ["T06", "2026-12-29", [38], "Aula 38 · EFD", "Escrituração Fiscal Digital; fecha o bloco fiscal com a NF-e.", "3º", true],
+  ["T07", "2027-01-03", [36], "Aula 36 · Computação em nuvem", "Modelos de serviço e implantação; nuvem para Big Data (Receita).", "4º", true],
+  ["T08", "2027-01-05", [48], "Aula 48 · Web Services", "APIs REST, SOAP; fecha lacunas do MT.", "5º", true],
+  ["T09", "2027-01-08", [47], "Aula 47 · Arquitetura web", "Microsserviços e arquitetura web. Com ela, fecha até o 5º item.", "5º", true],
+  ["T10", "2027-01-12", [], "Revisão de TI", "Folga ou questões das Aulas 34 a 48. Sem aula nova.", "—", false],
+  ["T11", "2027-01-15", [23], "Aula 23 · Linguagem R", "Está na Receita; sua base em Python ajuda.", "6º", false],
+  ["T12", "2027-01-19", [39], "Aula 39 · Metodologias", "Ciclos de vida e metodologias de desenvolvimento.", "7º", false],
+  ["T13", "2027-01-22", [26], "Aula 26 · PMBOK", "Pedido na BA 2022 (lá era o PMBOK 6; a aula é do 7).", "7º", false],
+  ["T14", "2027-01-26", [24], "Aula 24 · BPM", "Gestão de processos (Administração na Receita).", "8º", false],
+  ["T15", "2027-01-29", [25], "Aula 25 · BPMN", "Notação BPMN.", "8º", false],
+  ["T16", "2027-02-02", [], "Revisão de TI", "Folga ou questões das aulas de TI de janeiro.", "—", false],
+  ["T17", "2027-02-05", [28], "Aula 28 · ITIL", "Prioridade 3: só se estiver em dia.", "9º", false],
+  ["T18", "2027-02-12", [32], "Aula 32 · OWASP", "Prioridade 3: só se estiver em dia.", "9º", false],
+  ["T19", "2027-02-16", [42], "Aula 42 · XP", "Prioridade 3: só se estiver em dia.", "9º", false],
+  ["T20", "2027-02-19", [45], "Aula 45 · Testes", "Prioridade 3: só se estiver em dia.", "9º", false],
+  ["T21", "2027-02-23", [21, 22], "Aulas 21 e 22 · Python (revisão)", "Você já tem base: revisão rápida das bibliotecas, antes da prova da Receita.", "—", false],
+  ["T22", "2027-02-26", [], "Revisão geral de TI", "Questões misturadas de todas as aulas de TI estudadas.", "—", false]
 ];
 
 // ---------- estado ----------
@@ -414,7 +418,7 @@ function desenhar(){
     const daSemana = TODAS.filter(s => diaDe(s.id) >= kSeg && diaDe(s.id) <= kDom);
     const comp = daSemana.filter(s => est(s.id).status === "completo").length;
     const w = SEMANAS[n-1];
-    h += `<div class="linha-cal" id="semana-${n}"><div class="sem ${n===atual?"atual":""}" title="${w ? esc(w.meta) : ""}">
+    h += `<div class="linha-cal" id="semana-${n}"><div class="sem ${n===atual?"atual":""}" >
       <span class="mesano">${MESES[soma(seg,3).getMonth()]} ${soma(seg,3).getFullYear()}</span>
       <b>Sem. ${n}</b><span class="intervalo">${dm(seg)} até ${dm(soma(seg,6))}</span>
       <small>${comp}/${daSemana.length} completas</small><span class="sb">${cores(daSemana)}</span></div>`;
@@ -485,10 +489,9 @@ function abrir(id){
   $("p-tit").textContent = s.titulo; $("p-foco").textContent = s.foco;
   $("p-meta").textContent = s.ti ? (s.aulas.length ? "1 aula · 1h30 a 2h" : "revisão ou folga") : (s.min === s.max ? s.min : `${s.min} a ${s.max}`) + " questões";
   document.querySelectorAll("#modo-sessao .campos, #modo-sessao .mini").forEach(x => x.style.display = s.ti ? "none" : "");
-  const w = s.base ? SEMANAS[s.semana - 1] : null;
-  $("p-semana").textContent = s.ti ? `💻 TI · prioridade ${s.prio}` : w ? `Semana ${w.n} · ${w.datas}` : "Sessão criada por você";
-  $("p-sem").textContent = w ? "Meta da semana: " + w.meta : "";
-  $("p-sem").style.display = w ? "" : "none";
+  const nS = nSemana(diaDe(id)), sg = soma(SEG0, (nS - 1) * 7);
+  $("p-semana").textContent = s.ti ? `💻 TI · prioridade ${s.prio}` : s.extra ? "Sessão criada por você" : `Semana ${nS} · ${dm(sg)} até ${dm(soma(sg, 6))}`;
+  $("p-sem").style.display = "none";
   $("p-excluir").style.display = s.extra ? "" : "none";
   preencher(true); abrirPainel(s.bloco);
   setTimeout(() => $("fechar").focus({preventScroll:true}), 50);

@@ -1,15 +1,15 @@
 {
  "versao": 2,
- "atualizado": "2026-12-17T02:01:19.965Z",
+ "atualizado": "2026-12-18T00:18:13.995Z",
  "sessoes": {
   "S01": {
-   "feitas": 4,
+   "feitas": 8,
    "acertos": 3,
    "status": "parcial",
-   "data": "16/12/2026",
+   "data": "17/12/2026",
    "dia": "2026-12-16",
-   "t": 1797469544365,
-   "dur": 2
+   "dur": 2,
+   "t": 1797553092120
   }
  },
  "extras": {},

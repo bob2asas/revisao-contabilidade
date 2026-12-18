@@ -119,6 +119,13 @@ input[type=file]{display:none}
 .fantasma{position:fixed; z-index:50; pointer-events:none; width:150px; transform:translate(-50%,-120%); box-shadow:0 6px 18px rgba(0,0,0,.25); opacity:.95}
 .dica-arr{position:fixed; left:50%; bottom:18px; transform:translateX(-50%); z-index:51; background:var(--tinta); color:var(--plano); font-size:13px; padding:8px 14px; border-radius:999px; display:none}
 .dica-arr.on{display:block}
+.colar{position:fixed; left:50%; bottom:16px; transform:translateX(-50%); width:min(560px, calc(100vw - 24px)); z-index:30; background:var(--superficie); border:2px solid var(--serie); border-radius:14px; padding:10px 12px 10px 16px; display:none; align-items:center; gap:12px; box-shadow:0 8px 24px rgba(0,0,0,.25); font-size:14px; max-width:calc(100% - 24px)}
+.colar.on{display:flex}
+.colar span{flex:1} .colar .btn{flex:none}
+body.modo-colar .dia{cursor:copy}
+body.modo-colar .dia:hover{box-shadow:inset 0 0 0 2px var(--serie)}
+.dia.colado{animation:pisca .6s}
+@keyframes pisca{from{box-shadow:inset 0 0 0 3px var(--bom)}to{box-shadow:none}}
 .pe{display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-top:10px; font-size:12px; color:var(--mudo)}
 @media (max-width:760px){
   .wrap{padding:14px 8px 30px}
@@ -233,10 +240,11 @@ input[type=file]{display:none}
 </div>
 <div class="cal" id="cal"></div>
 <div class="pe">
-  <span>Arraste para mudar o dia (no celular, segure o dedo no evento e arraste). Puxe a borda direita do evento para ele durar mais dias, ou ajuste a duração ao abrir a sessão.</span>
+  <span>Arraste para mudar o dia (no celular, segure o dedo no evento e arraste). Puxe a borda direita do evento para ele durar mais dias seguidos. Para repetir uma atividade num dia que não é seguido, abra a sessão e use 📋 Copiar para outro dia.</span>
   <button class="btn" id="mais-semana2">+ 1 semana no plano</button>
 </div>
 <div class="dica-arr" id="dica-arr">Solte no dia desejado</div>
+<div class="colar" id="faixa-colar"><span id="faixa-txt"></span><button class="btn" id="faixa-ok">Concluir</button></div>
 
 <div class="fundo" id="fundo"></div>
 <aside class="painel" id="painel" aria-hidden="true">
@@ -263,7 +271,10 @@ input[type=file]{display:none}
       </div>
       <div class="p-nota" id="p-nota"></div>
       <div class="p-sem" id="p-sem"></div>
-      <button class="btn excluir" id="p-excluir">Excluir esta sessão</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px">
+        <button class="btn" id="p-copiar">📋 Copiar para outro dia</button>
+        <button class="btn excluir" id="p-excluir" style="margin-top:0">Excluir esta sessão</button>
+      </div>
     </div>
     <form class="form" id="form-nova" novalidate>
       <h2 style="margin:4px 0 0">Nova sessão</h2>
@@ -368,13 +379,16 @@ const est = id => ST.sessoes[id] || {};
 const fimPlano = () => (ST.config.fim && dataOk(ST.config.fim.v)) ? ST.config.fim.v : FIM_PADRAO;
 function defs(){
   const l = Object.values(BASE).concat(TI.map(([id, dia, aulas, titulo, foco, prio, ate5, parte]) => ({id, padrao:dia, aulas, titulo, foco, prio, ate5, parte, min:1, max:1, bloco:"ti", ti:true})));
-  Object.entries(ST.extras).forEach(([id, x]) => { if (!x.apagado) l.push({id, titulo:x.titulo, foco:x.foco || "", aulasTxt:x.aulas || "", min:x.min, max:x.max, bloco:x.bloco, padrao:x.padrao, extra:true}); });
+  Object.entries(ST.extras).forEach(([id, x]) => { if (!x.apagado) l.push({id, titulo:x.titulo, foco:x.foco || "", aulasTxt:x.aulas || "", min:x.min, max:x.max, bloco:x.bloco, padrao:x.padrao, copiaDe:x.copiaDe || "", extra:true, ti: x.bloco === "ti", aulas:[]}); });
   return l;
 }
 let TODAS = [], POR_ID = {};
 function recalcular(){
   TODAS = defs(); POR_ID = Object.fromEntries(TODAS.map(s => [s.id, s]));
-  TODAS.filter(s => s.extra).sort((a,b) => a.id < b.id ? -1 : 1).forEach((s, i) => s.rot = "N" + String(i + 1).padStart(2, "0"));
+  const ext = TODAS.filter(s => s.extra).sort((a,b) => a.id < b.id ? -1 : 1);
+  ext.filter(s => !s.copiaDe || !POR_ID[s.copiaDe]).forEach((s, i) => s.rot = "N" + String(i + 1).padStart(2, "0"));
+  const nCop = {};
+  ext.filter(s => s.copiaDe && POR_ID[s.copiaDe]).forEach(s => { const o = s.copiaDe; nCop[o] = (nCop[o] || 0) + 1; s.rot = (POR_ID[o].rot || o) + "+" + (nCop[o] > 1 ? nCop[o] : ""); });
 }
 const rot = id => (POR_ID[id] && POR_ID[id].rot) || id;
 const diaDe = id => est(id).dia || POR_ID[id].padrao;
@@ -489,17 +503,18 @@ function abrir(id){
   ABERTO = id; const s = POR_ID[id];
   $("modo-sessao").classList.remove("off"); $("form-nova").classList.remove("on");
   $("p-id").textContent = rot(id);
-  $("p-aulas").innerHTML = s.ti ? s.aulas.map(x => `<span class="aula">TI · Aula ${x}</span>`).join(" ") : s.extra ? (s.aulasTxt ? `<span class="aula">${esc(s.aulasTxt)}</span>` : "")
+  $("p-aulas").innerHTML = s.extra ? (s.aulasTxt ? `<span class="aula">${esc(s.aulasTxt)}</span>` : "") : s.ti ? s.aulas.map(x => `<span class="aula">TI · Aula ${x}</span>`).join(" ")
     : s.aulas.length === 0 ? `<span class="aula">Todas as aulas</span>`
     : s.aulas.length > 3 ? `<span class="aula">Aulas 14 a 17 + 19</span>`
     : s.aulas.map(x => `<span class="aula">Aula ${String(x).padStart(2,"0")}</span>`).join(" ");
   $("p-tit").textContent = s.titulo; $("p-foco").textContent = s.foco;
-  $("p-meta").textContent = s.ti ? (s.parte === 3 ? "questões da aula" : s.parte ? `teoria ${s.parte} de 2 · ~1h` : "revisão ou folga") : (s.min === s.max ? s.min : `${s.min} a ${s.max}`) + " questões";
+  $("p-meta").textContent = s.ti ? (s.extra ? "atividade de TI" : s.parte === 3 ? "questões da aula" : s.parte ? `teoria ${s.parte} de 2 · ~1h` : "revisão ou folga") : (s.min === s.max ? s.min : `${s.min} a ${s.max}`) + " questões";
   document.querySelectorAll("#modo-sessao .campos, #modo-sessao .mini").forEach(x => x.style.display = s.ti ? "none" : "");
   const nS = nSemana(diaDe(id)), sg = soma(SEG0, (nS - 1) * 7);
-  $("p-semana").textContent = s.ti ? `💻 TI · prioridade ${s.prio}` : s.extra ? "Sessão criada por você" : `Semana ${nS} · ${dm(sg)} até ${dm(soma(sg, 6))}`;
+  $("p-semana").textContent = s.copiaDe ? `📋 Cópia de ${rot(s.copiaDe)}` : s.ti ? `💻 TI · prioridade ${s.prio}` : s.extra ? "Sessão criada por você" : `Semana ${nS} · ${dm(sg)} até ${dm(soma(sg, 6))}`;
   $("p-sem").style.display = "none";
   $("p-excluir").style.display = s.extra ? "" : "none";
+  $("p-excluir").textContent = s.copiaDe ? "Excluir esta cópia" : "Excluir esta sessão";
   preencher(true); abrirPainel(s.bloco);
   setTimeout(() => $("fechar").focus({preventScroll:true}), 50);
 }
@@ -554,7 +569,7 @@ function limparExtra(x){
   if (typeof x.titulo !== "string" || !dataOk(x.padrao)) return null;
   const min = inteiro(x.min, 1, 200);
   return {titulo:x.titulo.slice(0,80), foco: typeof x.foco === "string" ? x.foco.slice(0,200) : "", aulas: typeof x.aulas === "string" ? x.aulas.slice(0,40) : "",
-    min, max: Math.max(min, inteiro(x.max, 1, 200)), bloco: BLOCOS.includes(x.bloco) ? x.bloco : "extra", padrao:x.padrao, t: typeof x.t === "number" ? x.t : 0};
+    min, max: Math.max(min, inteiro(x.max, 1, 200)), bloco: BLOCOS.includes(x.bloco) ? x.bloco : "extra", padrao:x.padrao, copiaDe: typeof x.copiaDe === "string" && /^(S\d\d|T\d\d|X[a-z0-9]+)$/.test(x.copiaDe) ? x.copiaDe : undefined, t: typeof x.t === "number" ? x.t : 0};
 }
 function limparConfig(nome, x){ if (nome === "fim" && x && dataOk(x.v) && x.v >= INI) return {v:x.v, t: typeof x.t === "number" ? x.t : 0}; return null; }
 const LIMP = {sessoes:(id,x) => /^S\d\d$|^T\d\d$|^X[a-z0-9]+$/.test(id) ? limparSessao(x) : null, extras:(id,x) => /^X[a-z0-9]+$/.test(id) ? limparExtra(x) : null, config:limparConfig};
@@ -667,7 +682,7 @@ function durar(id, n){
 
 // ---------- eventos do painel ----------
 $("fechar").onclick = fechar; $("fundo").onclick = fechar;
-document.addEventListener("keydown", ev => { if (ev.key === "Escape" && $("painel").classList.contains("on")) fechar(); });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape"){ if (COLAR) sairColar(); else if ($("painel").classList.contains("on")) fechar(); } });
 ["p-feitas","p-acertos"].forEach(idc => $(idc).addEventListener("input", ev => {
   const id = ABERTO; if (!id) return;
   const v = ev.target.value === "" ? "" : Math.max(0, parseInt(ev.target.value, 10) || 0);
@@ -706,6 +721,36 @@ $("form-nova").addEventListener("submit", ev => {
   garantirFim(somaK(dia, d - 1));
   tudo(); abrir(id);
 });
+
+// ---------- copiar e colar ----------
+let COLAR = null, nColadas = 0;
+function rotuloAulas(s){
+  if (s.extra) return s.aulasTxt || "";
+  if (s.ti) return s.aulas.map(x => "TI · Aula " + x).join(", ");
+  if (!s.aulas.length) return "Todas as aulas";
+  return s.aulas.length > 3 ? "Aulas 14 a 17 + 19" : "Aula " + s.aulas.map(x => String(x).padStart(2, "0")).join(" + ");
+}
+function entrarColar(id){
+  COLAR = id; nColadas = 0; fechar();
+  document.body.classList.add("modo-colar");
+  $("faixa-txt").textContent = `📋 ${rot(id)} copiada: toque no dia onde quer colar (pode colar em vários).`;
+  $("faixa-colar").classList.add("on");
+}
+function sairColar(){
+  COLAR = null; document.body.classList.remove("modo-colar"); $("faixa-colar").classList.remove("on");
+}
+function colarEm(dia, cel){
+  const s = POR_ID[COLAR]; if (!s) { sairColar(); return; }
+  const raiz = s.copiaDe && POR_ID[s.copiaDe] ? s.copiaDe : s.id;
+  const id = "X" + Date.now().toString(36) + Math.floor(Math.random()*36).toString(36);
+  ST.extras[id] = {titulo:s.titulo, foco:s.foco || "", aulas:rotuloAulas(s).slice(0,40), min:s.min, max:s.max, bloco:s.bloco, padrao:dia, copiaDe:raiz};
+  recalcular(); marcar("extras", id);
+  garantirFim(dia); tudo(); nColadas++;
+  const c = document.querySelector(`.dia[data-dia="${dia}"]`); if (c){ c.classList.add("colado"); }
+  $("faixa-txt").textContent = `📋 Colada em ${dia.split("-").reverse().slice(0,2).join("/")}${nColadas > 1 ? ` (${nColadas} cópias)` : ""}. Toque em outro dia ou em Concluir.`;
+}
+$("p-copiar").onclick = () => { if (ABERTO) entrarColar(ABERTO); };
+$("faixa-ok").onclick = sairColar;
 
 // ---------- plano ----------
 $("fim-plano").addEventListener("change", ev => { const v = ev.target.value; if (dataOk(v) && v >= INI){ ST.config.fim = {v}; tudo(); marcar("config", "fim"); } });
@@ -750,6 +795,7 @@ function encerrar(aplicar){
   }
 }
 cal.addEventListener("pointerdown", ev => {
+  if (COLAR) return;
   const b = ev.target.closest(".ev"); if (!b || (ev.pointerType === "mouse" && ev.button !== 0)) return;
   const alca = ev.target.closest("[data-alca]");
   ARR = {id:b.dataset.id, k:b.dataset.k, el:b, modo: alca ? "durar" : "mover", x0:ev.clientX, y0:ev.clientY, x:ev.clientX, y:ev.clientY, iniciou:false, toque: ev.pointerType !== "mouse", alvo:null};
@@ -775,6 +821,7 @@ document.addEventListener("touchmove", ev => { if (ARR && ARR.iniciou) ev.preven
 cal.addEventListener("contextmenu", ev => { if (ev.target.closest(".ev")) ev.preventDefault(); });
 cal.addEventListener("click", ev => {
   if (ignorarClique) return;
+  if (COLAR){ const d = ev.target.closest(".dia"); if (d && d.dataset.dia >= INI) colarEm(d.dataset.dia, d); return; }
   const n = ev.target.closest("[data-novo]"); if (n){ abrirNova(n.dataset.novo); return; }
   const b = ev.target.closest(".ev"); if (b && !ev.target.closest("[data-alca]")) abrir(b.dataset.id);
 });

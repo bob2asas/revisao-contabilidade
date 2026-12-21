@@ -1,6 +1,6 @@
 # Revisão de Contabilidade
 
-Calendário de estudos (Contabilidade e TI) até 01/03/2027: 33 sessões de contabilidade e 22 de TI, no formato de visão mensal.
+Calendário de estudos (Contabilidade e TI) até 21/03/2027: 33 sessões de contabilidade e 22 de TI, no formato de visão mensal.
 
 - Página: https://bob2asas.github.io/revisao-contabilidade/
 - O progresso fica no arquivo `progresso.json` do ramo `dados` (fora do ramo publicado, para não republicar o site a cada marcação).

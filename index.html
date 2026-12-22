@@ -259,6 +259,7 @@ body.modo-colar .dia:hover{box-shadow:inset 0 0 0 2px var(--serie)}
         <label>Acertos<input type="number" min="0" inputmode="numeric" id="p-acertos"></label>
         <div class="pct">acerto<b id="p-pct">—</b></div>
       </div>
+      <div class="p-nota" id="p-total" style="margin:-4px 0 8px"></div>
       <div class="mini"><i id="p-mini"></i></div>
       <div class="botoes">
         <button class="bs nao" data-st="nao">❌ Não fiz</button>
@@ -391,6 +392,15 @@ function recalcular(){
   ext.filter(s => s.copiaDe && POR_ID[s.copiaDe]).forEach(s => { const o = s.copiaDe; nCop[o] = (nCop[o] || 0) + 1; s.rot = (POR_ID[o].rot || o) + "+" + (nCop[o] > 1 ? nCop[o] : ""); });
 }
 const rot = id => (POR_ID[id] && POR_ID[id].rot) || id;
+// família = a atividade original + as cópias dela (mesma meta, só prolongada)
+const raizDe = id => { const s = POR_ID[id]; return s && s.copiaDe && POR_ID[s.copiaDe] ? s.copiaDe : id; };
+const familia = id => { const r = raizDe(id); return [r, ...TODAS.filter(s => s.copiaDe === r && s.id !== r).map(s => s.id)]; };
+const ehCopia = s => !!(s.copiaDe && POR_ID[s.copiaDe]);
+function totais(id){
+  let f = 0, a = 0, temF = false, temA = false;
+  familia(id).forEach(m => { const e = est(m); if (limpo(e.feitas) !== ""){ f += +e.feitas; temF = true; } if (limpo(e.acertos) !== ""){ a += +e.acertos; temA = true; } });
+  return {f: temF ? f : "", a: temA ? a : ""};
+}
 const diaDe = id => est(id).dia || POR_ID[id].padrao;
 const durDe = id => inteiro(est(id).dur || 1, 1, 60);
 const fimDe = id => somaK(diaDe(id), durDe(id) - 1);
@@ -407,7 +417,7 @@ function cores(lista){
 // ---------- calendário ----------
 function evHTML(s, k){
   const ini = diaDe(s.id), fim = fimDe(s.id), dur = durDe(s.id);
-  const e = est(s.id), st = e.status || "", f = limpo(e.feitas);
+  const e = est(s.id), st = e.status || "", f = totais(s.id).f;
   const meta = s.min === s.max ? `${s.min}` : `${s.min}–${s.max}`;
   const primeiro = k === ini || deChave(k).getDay() === 1; // início da sessão ou começo da linha
   const ultimo = k === fim;
@@ -462,13 +472,13 @@ function desenhar(){
 
 function resumo(){
   let feitas=0, acertos=0, comA=0, metaMin=0, dF=0, dA=0; const c = {completo:0, parcial:0, nao:0};
-  const CONT = TODAS.filter(s => !s.ti), TIS = TODAS.filter(s => s.ti && s.aulas.length);
+  const CONT = TODAS.filter(s => !s.ti && !ehCopia(s)), TIS = TODAS.filter(s => s.ti && s.aulas.length);
   CONT.forEach(s => {
-    const e = est(s.id); metaMin += s.min; if (c[e.status] !== undefined) c[e.status]++;
-    const f = +e.feitas || 0; feitas += f;
-    if (limpo(e.acertos) !== "" && f > 0){ acertos += +e.acertos; comA += f; if (s.bloco === "demo"){ dA += +e.acertos; dF += f; } }
+    const e = est(s.id), tt = totais(s.id); metaMin += s.min; if (c[e.status] !== undefined) c[e.status]++;
+    const f = +tt.f || 0; feitas += f;
+    if (tt.a !== "" && f > 0){ acertos += +tt.a; comA += f; if (s.bloco === "demo"){ dA += +e.acertos; dF += f; } }
   });
-  const atras = TODAS.filter(s => fimDe(s.id) < HOJE && !est(s.id).status && !(s.ti && !s.aulas.length)).length;
+  const atras = TODAS.filter(s => !ehCopia(s) && familia(s.id).every(m => fimDe(m) < HOJE) && !est(s.id).status && !(s.ti && !s.aulas.length)).length;
   const pend = CONT.length - c.completo - c.parcial - c.nao;
   const GR = {}; TIS.forEach(s => (GR[s.aulas.join("+")] ||= []).push(s));
   const grupos = Object.values(GR), feitoG = g => g.every(s => est(s.id).status === "completo");
@@ -537,10 +547,12 @@ function preencher(inputs){
   const f = limpo(e.feitas), a = limpo(e.acertos);
   const p1 = (el, v) => { if (inputs || document.activeElement !== el) el.value = v; };
   p1($("p-feitas"), f); p1($("p-acertos"), a); p1($("p-data"), diaDe(id)); p1($("p-dur"), durDe(id));
-  const p = (+f > 0 && a !== "") ? Math.round(+a / +f * 100) : null;
+  const tt = totais(id), fam = familia(id);
+  const p = (+tt.f > 0 && tt.a !== "") ? Math.round(+tt.a / +tt.f * 100) : null;
   $("p-pct").textContent = p === null ? "—" : p + "%";
   $("p-pct").className = p === null ? "" : p < 60 ? "baixo" : p < 75 ? "medio" : "alto";
-  $("p-mini").style.width = Math.min(100, (+f || 0) / s.min * 100) + "%";
+  $("p-mini").style.width = Math.min(100, (+tt.f || 0) / s.min * 100) + "%";
+  $("p-total").textContent = fam.length > 1 ? `Mesma meta em ${fam.length} dias (${fam.map(rot).join(", ")}): ${tt.f === "" ? 0 : tt.f} questões, ${tt.a === "" ? 0 : tt.a} acertos no total.` : "";
   document.querySelectorAll("#painel [data-st]").forEach(b => b.classList.toggle("on", b.dataset.st === st));
   const fz = FERIADOS[diaDe(id)];
   $("p-nota").textContent = (fz ? `Começa em: ${fz}. ` : "") + (durDe(id) > 1 ? `Vai até ${fimDe(id).split("-").reverse().join("/")}. ` : "") + (e.data ? `${ROTULO[st] ? EMO[st] + " " + ROTULO[st] + " · " : ""}registrado em ${e.data}` : "");
@@ -686,18 +698,30 @@ document.addEventListener("keydown", ev => { if (ev.key === "Escape"){ if (COLAR
 ["p-feitas","p-acertos"].forEach(idc => $(idc).addEventListener("input", ev => {
   const id = ABERTO; if (!id) return;
   const v = ev.target.value === "" ? "" : Math.max(0, parseInt(ev.target.value, 10) || 0);
-  mudar(id, (e, s) => {
-    if (idc === "p-feitas"){
-      e.feitas = v;
-      if (v === "" || v === 0){ if (e.status !== "nao"){ delete e.status; delete e.data; } }
-      else { e.status = v >= s.min ? "completo" : "parcial"; e.data = hojeTxt(); }
-    } else e.acertos = v;
+  mudar(id, e => {
+    if (idc === "p-feitas") e.feitas = v; else e.acertos = v;
     if (limpo(e.feitas) !== "" && limpo(e.acertos) !== "" && +e.acertos > +e.feitas) e.acertos = +e.feitas;
   });
+  if (idc === "p-feitas"){
+    const s = POR_ID[raizDe(id)], tt = totais(id), atual = est(id).status;
+    if (+tt.f > 0) statusFamilia(id, +tt.f >= s.min ? "completo" : "parcial");
+    else if (atual !== "nao") statusFamilia(id, "");
+  }
 }));
+// aplica o mesmo estado à atividade e a todas as cópias dela
+function statusFamilia(id, st){
+  familia(id).forEach(m => {
+    const e = est(m);
+    if ((e.status || "") === st) return;
+    const n = ST.sessoes[m] = {...e};
+    if (st){ n.status = st; n.data = hojeTxt(); } else { delete n.status; delete n.data; }
+    marcar("sessoes", m);
+  });
+  tudo();
+}
 document.querySelectorAll("#painel [data-st]").forEach(b => b.onclick = () => {
   const id = ABERTO; if (!id) return;
-  mudar(id, e => { if (e.status === b.dataset.st){ delete e.status; delete e.data; } else { e.status = b.dataset.st; e.data = hojeTxt(); } });
+  statusFamilia(id, est(id).status === b.dataset.st ? "" : b.dataset.st);
 });
 $("p-data").addEventListener("change", ev => { if (ABERTO) mover(ABERTO, ev.target.value); });
 $("p-dur").addEventListener("change", ev => { if (ABERTO && ev.target.value !== "") durar(ABERTO, ev.target.value); });

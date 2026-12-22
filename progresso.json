@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado": "2026-12-22T22:56:08.726Z",
+ "atualizado": "2026-12-22T22:56:11.863Z",
  "sessoes": {
   "S01": {
    "feitas": 8,
@@ -31,9 +31,9 @@
   },
   "Xmxtio59pa": {
    "dia": "2026-12-22",
-   "t": 1797980168687,
+   "t": 1797980169953,
    "feitas": 6,
-   "status": "parcial",
+   "status": "completo",
    "data": "22/12/2026",
    "acertos": 3
   }
